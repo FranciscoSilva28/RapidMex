@@ -1,0 +1,232 @@
+[
+ {
+  "_id": "CLI-0001",
+  "nombre": "Ana García López",
+  "telefono": "5512345678",
+  "direcciones": [
+   {
+    "etiqueta": "casa",
+    "direccion": "Calle 72 #94, Portales, CDMX",
+    "latitud": {
+     "$numberDouble": "19.4447"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1471"
+    }
+   },
+   {
+    "etiqueta": "oficina",
+    "direccion": "Calle 48 #394, Juárez, CDMX",
+    "latitud": {
+     "$numberDouble": "19.3732"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1617"
+    }
+   }
+  ]
+ },
+ {
+  "_id": "CLI-0002",
+  "nombre": "Carlos Mendoza Ruiz",
+  "telefono": "5598765432",
+  "direcciones": [
+   {
+    "etiqueta": "casa",
+    "direccion": "Calle 16 #795, Condesa, CDMX",
+    "latitud": {
+     "$numberDouble": "19.4482"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1901"
+    }
+   }
+  ]
+ },
+ {
+  "_id": "CLI-0003",
+  "nombre": "Laura Pérez Díaz",
+  "telefono": "5523456789",
+  "direcciones": [
+   {
+    "etiqueta": "casa",
+    "direccion": "Calle 79 #38, Doctores, CDMX",
+    "latitud": {
+     "$numberDouble": "19.401"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1221"
+    }
+   },
+   {
+    "etiqueta": "oficina",
+    "direccion": "Calle 25 #798, Condesa, CDMX",
+    "latitud": {
+     "$numberDouble": "19.3527"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1772"
+    }
+   }
+  ]
+ },
+ {
+  "_id": "CLI-0004",
+  "nombre": "Diego Herrera Castro",
+  "telefono": "5534567890",
+  "direcciones": [
+   {
+    "etiqueta": "casa",
+    "direccion": "Calle 59 #372, Doctores, CDMX",
+    "latitud": {
+     "$numberDouble": "19.4412"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1404"
+    }
+   }
+  ]
+ },
+ {
+  "_id": "CLI-0005",
+  "nombre": "Sofía Ramírez Torres",
+  "telefono": "5545678901",
+  "direcciones": [
+   {
+    "etiqueta": "casa",
+    "direccion": "Calle 27 #134, Condesa, CDMX",
+    "latitud": {
+     "$numberDouble": "19.4106"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1884"
+    }
+   },
+   {
+    "etiqueta": "oficina",
+    "direccion": "Calle 18 #575, Polanco, CDMX",
+    "latitud": {
+     "$numberDouble": "19.3587"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1414"
+    }
+   },
+   {
+    "etiqueta": "gimnasio",
+    "direccion": "Calle 98 #294, Portales, CDMX",
+    "latitud": {
+     "$numberDouble": "19.4313"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1423"
+    }
+   }
+  ]
+ },
+ {
+  "_id": "CLI-0006",
+  "nombre": "Miguel Ángel Flores",
+  "telefono": "5556789012",
+  "direcciones": [
+   {
+    "etiqueta": "casa",
+    "direccion": "Calle 68 #467, Doctores, CDMX",
+    "latitud": {
+     "$numberDouble": "19.4299"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1544"
+    }
+   },
+   {
+    "etiqueta": "oficina",
+    "direccion": "Calle 89 #84, Juárez, CDMX",
+    "latitud": {
+     "$numberDouble": "19.3932"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1106"
+    }
+   }
+  ]
+ },
+ {
+  "_id": "CLI-0007",
+  "nombre": "Valeria Ortiz Nava",
+  "telefono": "5567890123",
+  "direcciones": [
+   {
+    "etiqueta": "casa",
+    "direccion": "Calle 98 #349, Juárez, CDMX",
+    "latitud": {
+     "$numberDouble": "19.434"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1656"
+    }
+   }
+  ]
+ },
+ {
+  "_id": "CLI-0008",
+  "nombre": "Jorge Luna Ríos",
+  "telefono": "5578901234",
+  "direcciones": [
+   {
+    "etiqueta": "casa",
+    "direccion": "Calle 77 #329, Roma Norte, CDMX",
+    "latitud": {
+     "$numberDouble": "19.4354"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1"
+    }
+   }
+  ]
+ },
+ {
+  "_id": "CLI-0009",
+  "nombre": "Fernanda Cruz Molina",
+  "telefono": "5589012345",
+  "direcciones": [
+   {
+    "etiqueta": "casa",
+    "direccion": "Calle 47 #87, Doctores, CDMX",
+    "latitud": {
+     "$numberDouble": "19.3647"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1172"
+    }
+   },
+   {
+    "etiqueta": "oficina",
+    "direccion": "Calle 70 #291, Juárez, CDMX",
+    "latitud": {
+     "$numberDouble": "19.4139"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1852"
+    }
+   }
+  ]
+ },
+ {
+  "_id": "CLI-0010",
+  "nombre": "Ricardo Salas Vega",
+  "telefono": "5590123456",
+  "direcciones": [
+   {
+    "etiqueta": "casa",
+    "direccion": "Calle 76 #562, Doctores, CDMX",
+    "latitud": {
+     "$numberDouble": "19.4071"
+    },
+    "longitud": {
+     "$numberDouble": "-99.1498"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head('Mi perfil')}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main class="contenedor">
+    <div th:replace="~{fragmentos :: avisos}"></div>
+    <h1 th:text="${cliente.nombre}">Nombre</h1>
+    <p class="nota" th:text="${cliente.id} + ' · ' + ${#authentication.name} + (${cliente.telefono} != null ? ' · ' + ${cliente.telefono} : '')">CLI</p>
+
+    <div class="dos-paneles">
+        <section>
+            <h2>Mis direcciones</h2>
+            <ul class="direcciones">
+                <li th:each="d : ${cliente.direcciones}">
+                    <div><strong th:text="${d.etiqueta}">casa</strong><br><span th:text="${d.direccion}">Calle</span>
+                        <br><small class="nota" th:text="${d.latitud} + ', ' + ${d.longitud}">19, -99</small></div>
+                    <form th:if="${#lists.size(cliente.direcciones) > 1}" th:action="@{/perfil/direcciones/quitar}" method="post">
+                        <input type="hidden" name="etiqueta" th:value="${d.etiqueta}">
+                        <button type="submit" class="enlace">Quitar</button>
+                    </form>
+                </li>
+            </ul>
+        </section>
+        <aside class="resumen">
+            <h2>Agregar dirección</h2>
+            <form class="formulario" th:action="@{/perfil/direcciones}" th:object="${form}" method="post" novalidate>
+                <th:block th:replace="~{campos-direccion :: campos}"></th:block>
+                <button type="submit" class="boton">Guardar</button>
+            </form>
+        </aside>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

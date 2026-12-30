@@ -1,0 +1,200 @@
+# RapidMex: bases de datos del proyecto final (persistencia políglota)
+# @Autor: Silva Castro Francisco Javier
+# Las contraseñas se leen de .env (ver .env.example).
+# Los puertos se publican solo en 127.0.0.1; se ocupan los mismos de las prácticas, que deben estar detenidas.
+# Las aplicaciones se construyen antes con ./gradlew bootJar (ver construye-apps.sh).
+name: rapidmex
+
+services:
+  mongo:
+    image: mongodb/mongodb-community-server:8.0-ubi8
+    container_name: c-rmx-mongo
+    hostname: mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: rmx_admin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ADMIN_PASSWORD:?falta en .env}
+      RMX_APP_PASSWORD: ${MONGO_APP_PASSWORD:?falta en .env}
+    ports: ["127.0.0.1:27017:27017"]
+    volumes:
+      - mongo-datos:/data/db
+      - ./infra/mongo:/docker-entrypoint-initdb.d:ro
+    mem_limit: 1g
+    healthcheck:
+      # Se conecta por el nombre del host: durante la inicialización mongod solo escucha en localhost
+      test: ["CMD-SHELL", "mongosh --quiet \"mongodb://rapidmex_oper:$$RMX_APP_PASSWORD@mongo:27017/rapidmex\" --eval 'quit(db.restaurantes.countDocuments() > 0 ? 0 : 1)'"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+    networks: [rapidmex-net]
+
+  redis:
+    image: redis:8
+    container_name: c-rmx-redis
+    hostname: redis
+    command: ["sh", "-c", "exec redis-server /etc/redis/redis.conf --requirepass \"$$REDIS_PASSWORD\""]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?falta en .env}
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    ports: ["127.0.0.1:6379:6379"]
+    volumes:
+      - redis-datos:/data
+      - ./infra/redis/redis.conf:/etc/redis/redis.conf:ro
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [rapidmex-net]
+
+  cassandra:
+    image: cassandra:5.0
+    container_name: c-rmx-cassandra
+    hostname: cassandra
+    environment:
+      CASSANDRA_CLUSTER_NAME: rapidmex
+      MAX_HEAP_SIZE: 768M
+    ports: ["127.0.0.1:9042:9042"]
+    volumes: ["cassandra-datos:/var/lib/cassandra"]
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'DESCRIBE KEYSPACES' cassandra"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 40s
+    networks: [rapidmex-net]
+
+  # La imagen de Cassandra no ejecuta scripts al arrancar: este contenedor crea el esquema y termina
+  cassandra-init:
+    image: cassandra:5.0
+    container_name: c-rmx-cassandra-init
+    depends_on:
+      cassandra: { condition: service_healthy }
+    entrypoint: ["cqlsh", "cassandra", "-f", "/cql/01-tracking.cql"]
+    volumes: ["./infra/cassandra:/cql:ro"]
+    networks: [rapidmex-net]
+
+  neo4j:
+    image: neo4j:2026-community
+    container_name: c-rmx-neo4j
+    hostname: neo4j
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?falta en .env}
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 128m
+      RMX_NEO4J_PASSWORD: ${NEO4J_PASSWORD}
+    ports: ["127.0.0.1:7474:7474", "127.0.0.1:7687:7687"]
+    volumes: ["neo4j-datos:/data"]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -a bolt://neo4j:7687 -u neo4j -p \"$$RMX_NEO4J_PASSWORD\" 'RETURN 1'"]
+      interval: 10s
+      timeout: 15s
+      retries: 12
+      start_period: 20s
+    networks: [rapidmex-net]
+
+  # Igual que en Cassandra: crea restricciones, carga los datos y termina
+  neo4j-init:
+    image: neo4j:2026-community
+    container_name: c-rmx-neo4j-init
+    depends_on:
+      neo4j: { condition: service_healthy }
+    environment:
+      RMX_NEO4J_PASSWORD: ${NEO4J_PASSWORD}
+    entrypoint: ["bash", "-c", "for f in /cypher/*.cypher; do cypher-shell -a bolt://neo4j:7687 -u neo4j -p \"$$RMX_NEO4J_PASSWORD\" -f $$f || exit 1; done"]
+    volumes: ["./infra/neo4j:/cypher:ro"]
+    networks: [rapidmex-net]
+
+  app-principal:
+    build: ./app-principal
+    image: rapidmex/app-principal:1.0
+    container_name: c-rmx-app-principal
+    hostname: app-principal
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    environment:
+      MONGO_HOST: mongo
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?falta en .env}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?falta en .env}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      TRACKING_URL: http://ms-tracking:8081
+      RECOMENDACIONES_URL: http://ms-recomendaciones:8082
+      TZ: America/Mexico_City
+    ports: ["127.0.0.1:8080:8080"]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/actuator/health | grep -q UP"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+    networks: [rapidmex-net]
+
+  ms-tracking:
+    build: ./ms-tracking
+    image: rapidmex/ms-tracking:1.0
+    container_name: c-rmx-ms-tracking
+    hostname: ms-tracking
+    depends_on:
+      cassandra-init: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    environment:
+      CASSANDRA_HOST: cassandra
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?falta en .env}
+      TZ: America/Mexico_City
+    ports: ["127.0.0.1:8081:8081"]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8081/actuator/health | grep -q UP"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+    networks: [rapidmex-net]
+
+  ms-recomendaciones:
+    build: ./ms-recomendaciones
+    image: rapidmex/ms-recomendaciones:1.0
+    container_name: c-rmx-ms-recomendaciones
+    hostname: ms-recomendaciones
+    depends_on:
+      neo4j-init: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    environment:
+      NEO4J_HOST: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:?falta en .env}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?falta en .env}
+      TZ: America/Mexico_City
+    ports: ["127.0.0.1:8082:8082"]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8082/actuator/health | grep -q UP"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+    networks: [rapidmex-net]
+
+volumes:
+  mongo-datos:
+  redis-datos:
+  cassandra-datos:
+  neo4j-datos:
+
+networks:
+  rapidmex-net:
+    name: rapidmex-net
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

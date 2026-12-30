@@ -1,0 +1,3 @@
+# Los scripts corren en contenedores Linux: conservar LF aunque se clone en Windows
+* text=auto eol=lf
+*.bat text eol=crlf

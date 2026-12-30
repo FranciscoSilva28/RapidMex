@@ -1,0 +1,532 @@
+[
+ {
+  "_id": "REST-0001",
+  "nombre": "Tacos El Güero",
+  "categoria": {
+   "clave": "MEX",
+   "nombre": "Mexicana"
+  },
+  "calificacion": 4.6,
+  "activo": true,
+  "direccion": {
+   "calle": "Av. Insurgentes Sur 1000",
+   "colonia": "Del Valle",
+   "ciudad": "CDMX"
+  },
+  "menu": [
+   {
+    "platillo_id": "PLA-0001-01",
+    "nombre": "Taco de bistec",
+    "descripcion": "Tortilla de maíz con bistec",
+    "precio": 25,
+    "categoria_menu": "tacos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0001-02",
+    "nombre": "Taco de suadero",
+    "descripcion": "Tortilla de maíz con suadero",
+    "precio": 25,
+    "categoria_menu": "tacos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0001-03",
+    "nombre": "Taco de pastor",
+    "descripcion": "Tortilla de maíz con pastor y piña",
+    "precio": 22,
+    "categoria_menu": "tacos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0001-04",
+    "nombre": "Quesadilla",
+    "descripcion": "Tortilla de maíz con queso",
+    "precio": 35,
+    "categoria_menu": "antojitos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0001-05",
+    "nombre": "Refresco",
+    "descripcion": "Refresco de 600 ml",
+    "precio": 20,
+    "categoria_menu": "bebidas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0001-06",
+    "nombre": "Agua de horchata",
+    "descripcion": "Agua fresca de 1 litro",
+    "precio": 25,
+    "categoria_menu": "bebidas",
+    "disponible": true
+   }
+  ]
+ },
+ {
+  "_id": "REST-0002",
+  "nombre": "Sushi Nakamura",
+  "categoria": {
+   "clave": "JAP",
+   "nombre": "Japonesa"
+  },
+  "calificacion": 4.8,
+  "activo": true,
+  "direccion": {
+   "calle": "Av. Insurgentes Sur 1037",
+   "colonia": "Narvarte",
+   "ciudad": "CDMX"
+  },
+  "menu": [
+   {
+    "platillo_id": "PLA-0002-01",
+    "nombre": "California roll",
+    "descripcion": "Rollo de surimi, aguacate y pepino",
+    "precio": 140,
+    "categoria_menu": "rollos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0002-02",
+    "nombre": "Dragon roll",
+    "descripcion": "Rollo de camarón empanizado y anguila",
+    "precio": 185,
+    "categoria_menu": "rollos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0002-03",
+    "nombre": "Sashimi de salmón",
+    "descripcion": "Diez cortes de salmón",
+    "precio": 210,
+    "categoria_menu": "entradas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0002-04",
+    "nombre": "Ramen tonkotsu",
+    "descripcion": "Caldo de cerdo con fideos",
+    "precio": 165,
+    "categoria_menu": "sopas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0002-05",
+    "nombre": "Té verde",
+    "descripcion": "Té verde caliente",
+    "precio": 35,
+    "categoria_menu": "bebidas",
+    "disponible": true
+   }
+  ]
+ },
+ {
+  "_id": "REST-0003",
+  "nombre": "La Pizzería Romana",
+  "categoria": {
+   "clave": "ITA",
+   "nombre": "Italiana"
+  },
+  "calificacion": 4.5,
+  "activo": true,
+  "direccion": {
+   "calle": "Av. Insurgentes Sur 1074",
+   "colonia": "Roma Norte",
+   "ciudad": "CDMX"
+  },
+  "menu": [
+   {
+    "platillo_id": "PLA-0003-01",
+    "nombre": "Pizza margarita",
+    "descripcion": "Jitomate, mozzarella y albahaca",
+    "precio": 180,
+    "categoria_menu": "pizzas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0003-02",
+    "nombre": "Pizza pepperoni",
+    "descripcion": "Mozzarella y pepperoni",
+    "precio": 210,
+    "categoria_menu": "pizzas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0003-03",
+    "nombre": "Lasaña",
+    "descripcion": "Lasaña de carne gratinada",
+    "precio": 165,
+    "categoria_menu": "pastas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0003-04",
+    "nombre": "Pan con ajo",
+    "descripcion": "Ocho piezas",
+    "precio": 55,
+    "categoria_menu": "entradas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0003-05",
+    "nombre": "Refresco",
+    "descripcion": "Refresco de 600 ml",
+    "precio": 25,
+    "categoria_menu": "bebidas",
+    "disponible": true
+   }
+  ]
+ },
+ {
+  "_id": "REST-0004",
+  "nombre": "Birriería El Compadre",
+  "categoria": {
+   "clave": "MEX",
+   "nombre": "Mexicana"
+  },
+  "calificacion": 4.7,
+  "activo": true,
+  "direccion": {
+   "calle": "Av. Insurgentes Sur 1111",
+   "colonia": "Condesa",
+   "ciudad": "CDMX"
+  },
+  "menu": [
+   {
+    "platillo_id": "PLA-0004-01",
+    "nombre": "Taco de birria",
+    "descripcion": "Tortilla de maíz con birria de res",
+    "precio": 30,
+    "categoria_menu": "tacos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0004-02",
+    "nombre": "Consomé",
+    "descripcion": "Consomé de birria",
+    "precio": 45,
+    "categoria_menu": "caldos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0004-03",
+    "nombre": "Quesabirria",
+    "descripcion": "Tortilla con queso y birria",
+    "precio": 40,
+    "categoria_menu": "tacos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0004-04",
+    "nombre": "Refresco",
+    "descripcion": "Refresco de 600 ml",
+    "precio": 20,
+    "categoria_menu": "bebidas",
+    "disponible": true
+   }
+  ]
+ },
+ {
+  "_id": "REST-0005",
+  "nombre": "Burger District",
+  "categoria": {
+   "clave": "AME",
+   "nombre": "Americana"
+  },
+  "calificacion": 4.3,
+  "activo": true,
+  "direccion": {
+   "calle": "Av. Insurgentes Sur 1148",
+   "colonia": "Coyoacán",
+   "ciudad": "CDMX"
+  },
+  "menu": [
+   {
+    "platillo_id": "PLA-0005-01",
+    "nombre": "Hamburguesa clásica",
+    "descripcion": "Res, queso, lechuga y jitomate",
+    "precio": 120,
+    "categoria_menu": "hamburguesas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0005-02",
+    "nombre": "Burger Vegana",
+    "descripcion": "Medallón de garbanzo",
+    "precio": 145,
+    "categoria_menu": "hamburguesas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0005-03",
+    "nombre": "Burger BBQ doble",
+    "descripcion": "Doble carne con salsa BBQ",
+    "precio": 175,
+    "categoria_menu": "hamburguesas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0005-04",
+    "nombre": "Papas fritas",
+    "descripcion": "Orden grande",
+    "precio": 60,
+    "categoria_menu": "complementos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0005-05",
+    "nombre": "Malteada",
+    "descripcion": "Vainilla o chocolate",
+    "precio": 70,
+    "categoria_menu": "bebidas",
+    "disponible": true
+   }
+  ]
+ },
+ {
+  "_id": "REST-0006",
+  "nombre": "Café Literario",
+  "categoria": {
+   "clave": "CAF",
+   "nombre": "Cafetería"
+  },
+  "calificacion": 4.9,
+  "activo": true,
+  "direccion": {
+   "calle": "Av. Insurgentes Sur 1185",
+   "colonia": "Polanco",
+   "ciudad": "CDMX"
+  },
+  "menu": [
+   {
+    "platillo_id": "PLA-0006-01",
+    "nombre": "Capuchino",
+    "descripcion": "Café con leche espumada",
+    "precio": 55,
+    "categoria_menu": "bebidas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0006-02",
+    "nombre": "Croissant",
+    "descripcion": "Croissant de mantequilla",
+    "precio": 45,
+    "categoria_menu": "panadería",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0006-03",
+    "nombre": "Sándwich de pavo",
+    "descripcion": "Pan artesanal con pavo",
+    "precio": 95,
+    "categoria_menu": "alimentos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0006-04",
+    "nombre": "Pastel de zanahoria",
+    "descripcion": "Rebanada",
+    "precio": 70,
+    "categoria_menu": "postres",
+    "disponible": true
+   }
+  ]
+ },
+ {
+  "_id": "REST-0007",
+  "nombre": "El Rincón Libanés",
+  "categoria": {
+   "clave": "MED",
+   "nombre": "Mediterránea"
+  },
+  "calificacion": 4.7,
+  "activo": true,
+  "direccion": {
+   "calle": "Av. Insurgentes Sur 1222",
+   "colonia": "Escandón",
+   "ciudad": "CDMX"
+  },
+  "menu": [
+   {
+    "platillo_id": "PLA-0007-01",
+    "nombre": "Kebab de cordero",
+    "descripcion": "Brocheta de cordero",
+    "precio": 190,
+    "categoria_menu": "platos fuertes",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0007-02",
+    "nombre": "Hummus",
+    "descripcion": "Con pan pita",
+    "precio": 85,
+    "categoria_menu": "entradas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0007-03",
+    "nombre": "Tabule",
+    "descripcion": "Ensalada de trigo",
+    "precio": 75,
+    "categoria_menu": "entradas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0007-04",
+    "nombre": "Falafel",
+    "descripcion": "Seis piezas",
+    "precio": 95,
+    "categoria_menu": "entradas",
+    "disponible": true
+   }
+  ]
+ },
+ {
+  "_id": "REST-0008",
+  "nombre": "Thai Garden",
+  "categoria": {
+   "clave": "TAI",
+   "nombre": "Tailandesa"
+  },
+  "calificacion": 4.6,
+  "activo": true,
+  "direccion": {
+   "calle": "Av. Insurgentes Sur 1259",
+   "colonia": "Portales",
+   "ciudad": "CDMX"
+  },
+  "menu": [
+   {
+    "platillo_id": "PLA-0008-01",
+    "nombre": "Pad thai",
+    "descripcion": "Fideos de arroz salteados",
+    "precio": 160,
+    "categoria_menu": "platos fuertes",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0008-02",
+    "nombre": "Curry verde",
+    "descripcion": "Pollo en curry verde",
+    "precio": 175,
+    "categoria_menu": "platos fuertes",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0008-03",
+    "nombre": "Rollos primavera",
+    "descripcion": "Cuatro piezas",
+    "precio": 80,
+    "categoria_menu": "entradas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0008-04",
+    "nombre": "Té tailandés",
+    "descripcion": "Té con leche",
+    "precio": 50,
+    "categoria_menu": "bebidas",
+    "disponible": true
+   }
+  ]
+ },
+ {
+  "_id": "REST-0009",
+  "nombre": "Mariscos La Ola",
+  "categoria": {
+   "clave": "MAR",
+   "nombre": "Mariscos"
+  },
+  "calificacion": 4.4,
+  "activo": true,
+  "direccion": {
+   "calle": "Av. Insurgentes Sur 1296",
+   "colonia": "Doctores",
+   "ciudad": "CDMX"
+  },
+  "menu": [
+   {
+    "platillo_id": "PLA-0009-01",
+    "nombre": "Coctel de camarón",
+    "descripcion": "Coctel mediano",
+    "precio": 155,
+    "categoria_menu": "cocteles",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0009-02",
+    "nombre": "Tostada de atún",
+    "descripcion": "Atún fresco",
+    "precio": 70,
+    "categoria_menu": "tostadas",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0009-03",
+    "nombre": "Filete a la diabla",
+    "descripcion": "Filete de pescado",
+    "precio": 195,
+    "categoria_menu": "platos fuertes",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0009-04",
+    "nombre": "Agua de jamaica",
+    "descripcion": "Agua fresca de 1 litro",
+    "precio": 30,
+    "categoria_menu": "bebidas",
+    "disponible": true
+   }
+  ]
+ },
+ {
+  "_id": "REST-0010",
+  "nombre": "Pollos El Rey",
+  "categoria": {
+   "clave": "POL",
+   "nombre": "Pollos y Carnes"
+  },
+  "calificacion": 4.2,
+  "activo": true,
+  "direccion": {
+   "calle": "Av. Insurgentes Sur 1333",
+   "colonia": "Juárez",
+   "ciudad": "CDMX"
+  },
+  "menu": [
+   {
+    "platillo_id": "PLA-0010-01",
+    "nombre": "Pollo entero asado",
+    "descripcion": "Con tortillas y salsa",
+    "precio": 220,
+    "categoria_menu": "pollos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0010-02",
+    "nombre": "Medio pollo",
+    "descripcion": "Con tortillas y salsa",
+    "precio": 125,
+    "categoria_menu": "pollos",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0010-03",
+    "nombre": "Arrachera",
+    "descripcion": "300 g con guarnición",
+    "precio": 230,
+    "categoria_menu": "carnes",
+    "disponible": true
+   },
+   {
+    "platillo_id": "PLA-0010-04",
+    "nombre": "Frijoles charros",
+    "descripcion": "Orden",
+    "precio": 45,
+    "categoria_menu": "complementos",
+    "disponible": true
+   }
+  ]
+ }
+]

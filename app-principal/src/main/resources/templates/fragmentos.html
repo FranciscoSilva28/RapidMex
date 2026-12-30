@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' · RapidMex'">RapidMex</title>
+    <link rel="stylesheet" th:href="@{/css/rapidmex.css}">
+</head>
+<body>
+<header th:fragment="menu" class="barra">
+    <div class="contenedor barra-interior">
+        <a class="marca" th:href="@{/}">Rapid<span>Mex</span></a>
+        <nav>
+            <a th:href="@{/}">Restaurantes</a>
+            <th:block sec:authorize="hasRole('CLIENTE')">
+                <a th:href="@{/carrito}">Carrito <span class="globo" th:if="${articulosCarrito > 0}" th:text="${articulosCarrito}">0</span></a>
+                <a th:href="@{/pedidos}">Mis pedidos</a>
+                <a th:href="@{/perfil}" th:text="${#authentication.principal.nombre}">Perfil</a>
+            </th:block>
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="en-linea">
+                <button type="submit" class="enlace">Salir</button>
+            </form>
+            <th:block sec:authorize="isAnonymous()">
+                <a th:href="@{/login}">Iniciar sesión</a>
+                <a class="boton chico" th:href="@{/registro}">Crear cuenta</a>
+            </th:block>
+        </nav>
+    </div>
+</header>
+
+<div th:fragment="avisos">
+    <p class="aviso ok" th:if="${ok}" th:text="${ok}">ok</p>
+    <p class="aviso error" th:if="${error}" th:text="${error}">error</p>
+</div>
+
+<footer th:fragment="pie" class="pie">
+    <div class="contenedor">RapidMex · Proyecto final de Bases de Datos NoSQL · Facultad de Ingeniería, UNAM</div>
+</footer>
+</body>
+</html>

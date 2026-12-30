@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragmentos :: head('Restaurantes')}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main class="contenedor">
+    <div th:replace="~{fragmentos :: avisos}"></div>
+    <p class="aviso ok" th:if="${param.salio}">Cerraste tu sesión.</p>
+
+    <section class="portada">
+        <h1>¿Qué se te antoja hoy?</h1>
+        <form class="buscador" th:action="@{/}" method="get">
+            <input type="search" name="q" th:value="${q}" placeholder="Buscar restaurante">
+            <select name="categoria">
+                <option value="">Todas las categorías</option>
+                <option th:each="c : ${categorias}" th:value="${c.clave}" th:text="${c.nombre}"
+                        th:selected="${c.clave == categoria}">Mexicana</option>
+            </select>
+            <button type="submit" class="boton">Buscar</button>
+        </form>
+    </section>
+
+    <section sec:authorize="hasRole('CLIENTE')" class="sugerencias">
+        <h2>Recomendado para ti</h2>
+        <p class="nota" th:unless="${recomendacionesDisponibles}">Las recomendaciones no están disponibles por ahora.</p>
+        <p class="nota" th:if="${recomendacionesDisponibles and #lists.isEmpty(sugerencias)}">
+            Aún no tenemos sugerencias para ti. Haz tu primer pedido.</p>
+        <div class="fila-sugerencias" th:if="${recomendacionesDisponibles}">
+            <a class="sugerencia" th:each="s : ${sugerencias}" th:href="@{/restaurantes/{id}(id=${s.restauranteId})}">
+                <strong th:text="${s.platillo}">Platillo</strong>
+                <span th:text="${s.restaurante}">Restaurante</span>
+                <small th:text="${s.porSimilares()} ? ${s.clientes} + (${s.clientes == 1} ? ' cliente con tus gustos lo pidió' : ' clientes con tus gustos lo pidieron') : 'Popular: ' + ${s.clientes} + ' clientes lo pidieron'">3 clientes</small>
+            </a>
+        </div>
+    </section>
+
+    <h2>Restaurantes</h2>
+    <p class="nota" th:if="${#lists.isEmpty(restaurantes)}">No encontramos restaurantes con esa búsqueda.</p>
+    <div class="rejilla">
+        <a class="tarjeta restaurante" th:each="r : ${restaurantes}" th:href="@{/restaurantes/{id}(id=${r.id})}">
+            <span class="etiqueta" th:text="${r.categoria.nombre}">Mexicana</span>
+            <h3 th:text="${r.nombre}">Tacos</h3>
+            <p class="nota" th:if="${r.direccion}" th:text="${r.direccion.colonia + ', ' + r.direccion.ciudad}">Colonia</p>
+            <p class="calificacion" th:if="${r.calificacion}" th:text="'★ ' + ${#numbers.formatDecimal(r.calificacion, 1, 1)}">★ 4.5</p>
+        </a>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

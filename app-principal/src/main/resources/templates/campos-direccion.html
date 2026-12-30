@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Campos de dirección compartidos por el registro y el perfil; el objeto del formulario es "form" -->
+<th:block th:fragment="campos">
+    <label>Etiqueta <input type="text" th:field="*{etiqueta}" placeholder="casa, oficina"></label>
+    <span class="error-campo" th:errors="*{etiqueta}"></span>
+    <label>Dirección <input type="text" th:field="*{direccion}" placeholder="Calle, número, colonia, ciudad"></label>
+    <span class="error-campo" th:errors="*{direccion}"></span>
+    <div class="dos-columnas">
+        <label>Latitud <input type="number" step="0.000001" th:field="*{latitud}"></label>
+        <label>Longitud <input type="number" step="0.000001" th:field="*{longitud}"></label>
+    </div>
+    <span class="error-campo" th:errors="*{latitud}"></span>
+    <span class="error-campo" th:errors="*{longitud}"></span>
+    <button type="button" class="boton secundario chico" onclick="usarUbicacion(this.form)">Usar mi ubicación</button>
+    <script>
+        function usarUbicacion(f) {
+            if (!navigator.geolocation) { return; }
+            navigator.geolocation.getCurrentPosition(function (p) {
+                f.latitud.value = p.coords.latitude.toFixed(6);
+                f.longitud.value = p.coords.longitude.toFixed(6);
+            });
+        }
+    </script>
+</th:block>
+</body>
+</html>

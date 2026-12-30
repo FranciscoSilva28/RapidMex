@@ -1,0 +1,89 @@
+[
+ {
+  "_id": "REP-0001",
+  "nombre": "Alejandro Torres Gil",
+  "vehiculo": {
+   "tipo": "moto",
+   "placa": "ABC-123"
+  },
+  "disponible": true
+ },
+ {
+  "_id": "REP-0002",
+  "nombre": "Brenda Morales Paz",
+  "vehiculo": {
+   "tipo": "bicicleta"
+  },
+  "disponible": true
+ },
+ {
+  "_id": "REP-0003",
+  "nombre": "Ernesto Vargas Soto",
+  "vehiculo": {
+   "tipo": "moto",
+   "placa": "XYZ-789"
+  },
+  "disponible": true
+ },
+ {
+  "_id": "REP-0004",
+  "nombre": "Claudia Ibáñez Ríos",
+  "vehiculo": {
+   "tipo": "moto",
+   "placa": "JKL-456"
+  },
+  "disponible": true
+ },
+ {
+  "_id": "REP-0005",
+  "nombre": "Fernando Ruiz León",
+  "vehiculo": {
+   "tipo": "auto",
+   "placa": "MNO-321"
+  },
+  "disponible": true
+ },
+ {
+  "_id": "REP-0006",
+  "nombre": "Gabriela Núñez Sol",
+  "vehiculo": {
+   "tipo": "bicicleta"
+  },
+  "disponible": true
+ },
+ {
+  "_id": "REP-0007",
+  "nombre": "Héctor Domínguez Aguilar",
+  "vehiculo": {
+   "tipo": "moto",
+   "placa": "PQR-654"
+  },
+  "disponible": true
+ },
+ {
+  "_id": "REP-0008",
+  "nombre": "Isabel Campos Mora",
+  "vehiculo": {
+   "tipo": "auto",
+   "placa": "STU-987"
+  },
+  "disponible": true
+ },
+ {
+  "_id": "REP-0009",
+  "nombre": "Javier Ochoa Lara",
+  "vehiculo": {
+   "tipo": "bicicleta"
+  },
+  "disponible": true
+ },
+ {
+  "_id": "REP-0010",
+  "nombre": "Karla Espinoza Rey",
+  "vehiculo": {
+   "tipo": "moto",
+   "placa": "VWX-147"
+  },
+  "disponible": true
+ }
+]

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head('Error')}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main class="contenedor angosto">
+    <h1 th:text="${status == 404} ? 'No encontramos esa página' : 'Algo salió mal'">Error</h1>
+    <p class="nota" th:text="${status} + ' · ' + ${error}">500</p>
+    <a class="boton" th:href="@{/}">Volver al inicio</a>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

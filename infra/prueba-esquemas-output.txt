@@ -1,0 +1,26 @@
+== MongoDB
+OK    datos iniciales: 10 10 10 40
+OK    pedido inválido: 121
+OK    correo repetido: 11000
+OK    primer cobro: 1
+OK    cobro repetido: 0
+== Redis
+OK    carrito con TTL: si
+OK    pendientes de ms-tracking tras XACK: 0
+OK    ms-recomendaciones aún lo recibe: 1797992236056-0
+OK    AOF activo: yes
+== Cassandra
+OK    última posición: 19.4
+OK    dos estados en el mismo instante: 2
+== Neo4j
+OK    evento repetido no duplica: 2
+OK    restricciones: 4
+Recomendaciones para CLI-0001:
+"Pastel de zanahoria", "Café Literario", 5
+"Agua de jamaica", "Mariscos La Ola", 3
+"Croissant", "Café Literario", 3
+"Filete a la diabla", "Mariscos La Ola", 3
+"Hummus", "El Rincón Libanés", 3
+OK    hay recomendaciones: si
+
+Todas las pruebas pasaron

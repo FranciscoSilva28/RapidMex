@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head('Mis pedidos')}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main class="contenedor">
+    <div th:replace="~{fragmentos :: avisos}"></div>
+    <h1>Mis pedidos</h1>
+    <p class="nota" th:if="${#lists.isEmpty(pedidos)}">Aún no tienes pedidos.</p>
+    <table class="tabla" th:unless="${#lists.isEmpty(pedidos)}">
+        <thead><tr><th>Pedido</th><th>Fecha</th><th>Restaurante</th><th>Total</th><th>Estado</th></tr></thead>
+        <tbody>
+        <tr th:each="p : ${pedidos}">
+            <td><a th:href="@{/pedidos/{id}(id=${p.id})}" th:text="${p.id}">PED</a></td>
+            <td th:text="${@vista.fecha(p.fechaCreacion)}">fecha</td>
+            <td th:text="${p.restaurante.nombre}">Restaurante</td>
+            <td th:text="'$' + ${p.totales.total}">$96</td>
+            <td><span class="estado" th:classappend="${p.estado}" th:text="${@vista.estado(p.estado)}">Aceptado</span></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

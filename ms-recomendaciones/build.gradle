@@ -1,0 +1,13 @@
+// ms-recomendaciones: registra las compras en Neo4j y calcula sugerencias
+plugins { id 'org.springframework.boot' }
+
+dependencies {
+    implementation project(':comun-eventos')
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.neo4j.driver:neo4j-java-driver'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+bootJar { archiveFileName = 'ms-recomendaciones.jar' }

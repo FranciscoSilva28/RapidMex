@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragmentos :: head(${restaurante.nombre})}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main class="contenedor">
+    <div th:replace="~{fragmentos :: avisos}"></div>
+    <section class="cabecera-restaurante">
+        <span class="etiqueta" th:text="${restaurante.categoria.nombre}">Mexicana</span>
+        <h1 th:text="${restaurante.nombre}">Restaurante</h1>
+        <p class="nota" th:if="${restaurante.direccion}"
+           th:text="${restaurante.direccion.calle + ', ' + restaurante.direccion.colonia + ', ' + restaurante.direccion.ciudad}">Dirección</p>
+        <p class="calificacion" th:if="${restaurante.calificacion}"
+           th:text="'★ ' + ${#numbers.formatDecimal(restaurante.calificacion, 1, 1)}">★</p>
+    </section>
+    <p class="aviso" sec:authorize="isAnonymous()"><a th:href="@{/login}">Inicia sesión</a> para agregar platillos a tu carrito.</p>
+
+    <section th:each="s : ${secciones}">
+        <h2 class="seccion" th:text="${#strings.capitalize(s.key)}">tacos</h2>
+        <div class="lista-platillos">
+            <article class="platillo" th:each="p : ${s.value}" th:classappend="${p.disponible} ? '' : 'agotado'">
+                <div>
+                    <h3 th:text="${p.nombre}">Platillo</h3>
+                    <p class="nota" th:text="${p.descripcion}">Descripción</p>
+                    <p class="precio" th:text="'$' + ${p.precio}">$25</p>
+                </div>
+                <p class="nota" th:unless="${p.disponible}">No disponible</p>
+                <form sec:authorize="hasRole('CLIENTE')" th:if="${p.disponible}" th:action="@{/carrito/agregar}" method="post" class="agregar">
+                    <input type="hidden" name="platilloId" th:value="${p.platilloId}">
+                    <input type="number" name="cantidad" value="1" min="1" max="50" aria-label="Cantidad">
+                    <button type="submit" class="boton chico">Agregar</button>
+                </form>
+            </article>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

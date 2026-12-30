@@ -1,0 +1,51 @@
+# app-principal: las contraseñas llegan por variables de entorno (archivo .env del proyecto)
+server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        name: RMXSESION
+
+spring:
+  application:
+    name: app-principal
+  data:
+    mongodb:
+      uri: mongodb://rapidmex_oper:${MONGO_APP_PASSWORD}@${MONGO_HOST:localhost}:27017/rapidmex?authSource=rapidmex
+      auto-index-creation: false   # los índices los crea infra/mongo/01-esquema.js
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+      password: ${REDIS_PASSWORD}
+      timeout: 5s
+  session:
+    timeout: 30m                   # TTL de la sesión en Redis
+    redis:
+      namespace: rapidmex          # llaves rapidmex:sessions:{id}
+  thymeleaf:
+    cache: true
+
+rapidmex:
+  costo-envio: 30
+  tracking:
+    url: ${TRACKING_URL:http://localhost:8081}
+  recomendaciones:
+    url: ${RECOMENDACIONES_URL:http://localhost:8082}
+  demo:
+    contrasena: ${DEMO_PASSWORD:}
+  reintentos:
+    cobros-ms: 60000
+    eventos-ms: 10000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    mx.unam.fi.rapidmex: INFO

@@ -1,0 +1,44 @@
+Fecha: 2026-12-22 20:18:10
+
+################ Parte 1: ms-recomendaciones apagada ################
+
+== 1. Se apaga ms-recomendaciones
+OK    estado del contenedor: exited
+
+== 2. Se hace un pedido: debe completarse con normalidad
+OK    la página de inicio avisa: 1
+      pedido: PED-2026-00009
+OK    pedido aceptado y pagado: aceptado aprobado
+
+== 3. El evento sigue en Redis sin procesar por ms-recomendaciones
+      XINFO GROUPS (pendientes/lag):
+        app-principal: 0/0
+        ms-tracking: 1/0
+        ms-recomendaciones: 0/1
+OK    lag de ms-recomendaciones: 0/1
+OK    la compra aún no está en Neo4j: 0
+
+== 4. Se enciende ms-recomendaciones: procesa el evento y la compra aparece en Neo4j
+      log: m.u.fi.rapidmex.recomendaciones.Grafo    : Compra PED-2026-00009 de CLI-0003 registrada en Neo4j (2 platillos)
+      log: m.u.f.r.eventos.ConsumidorEventos        : Evento 1797992292125-0 (pedido.aceptado, PED-2026-00009) procesado por 'ms-recomendaciones'
+OK    lag de ms-recomendaciones: 0/0
+OK    compra en Neo4j: 2
+OK    el pedido se entregó de todos modos: entregado
+
+################ Parte 2: ms-tracking se detiene a mitad del recorrido ################
+
+== 1. Pedido nuevo; se detiene ms-tracking cuando ya va en camino
+      pedido: PED-2026-00010
+      posiciones guardadas antes de detenerse: 3
+OK    el evento queda pendiente (sin XACK): 1
+OK    el pedido sigue aceptado: aceptado
+OK    la web avisa que no hay seguimiento: False
+
+== 2. Se enciende ms-tracking: retoma el evento pendiente y termina la entrega
+      log: mx.unam.fi.rapidmex.tracking.Simulador   : Pedido PED-2026-00010: se reanuda la simulación; estados previos [aceptado, en_preparacion, en_camino]
+OK    estado en la web: entregado
+OK    cada estado una sola vez: 1
+OK    número de estados: 4
+OK    pendientes de ms-tracking: 0
+
+RESULTADO: todas las comprobaciones pasaron

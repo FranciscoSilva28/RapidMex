@@ -1,0 +1,3 @@
+// RapidMex: proyecto Gradle multi-módulo (persistencia políglota)
+rootProject.name = 'rapidmex'
+include 'comun-eventos', 'app-principal', 'ms-tracking', 'ms-recomendaciones'

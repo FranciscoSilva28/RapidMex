@@ -1,0 +1,26 @@
+# ms-recomendaciones: Neo4j (grafo de compras) y Redis (eventos)
+server:
+  port: 8082
+
+spring:
+  application:
+    name: ms-recomendaciones
+  neo4j:
+    uri: bolt://${NEO4J_HOST:localhost}:7687
+    authentication:
+      username: neo4j
+      password: ${NEO4J_PASSWORD}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+      password: ${REDIS_PASSWORD}
+      timeout: 5s
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

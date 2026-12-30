@@ -1,0 +1,53 @@
+Fecha: 2026-12-22 20:17:25
+
+== Contenedores
+OK    c-rmx-mongo: healthy
+OK    c-rmx-redis: healthy
+OK    c-rmx-cassandra: healthy
+OK    c-rmx-neo4j: healthy
+OK    c-rmx-app-principal: healthy
+OK    c-rmx-ms-tracking: healthy
+OK    c-rmx-ms-recomendaciones: healthy
+
+== 1. Inicio de sesión (MongoDB valida, Redis guarda la sesión)
+OK    redirige al inicio: http://localhost:8080/
+OK    sesión en Redis: 1
+OK    la sesión vence (TTL <= 1800 s): si
+OK    hash BCrypt en MongoDB: $2a$
+
+== 2. Menú (caché en Redis)
+OK    menú de REST-0007: 1
+OK    copia en menu:REST-0007: 1
+OK    la caché vence (TTL <= 600 s): si
+
+== 3-6. Carrito, pedido y cobro
+      pedido: PED-2026-00008
+OK    pedido aceptado: aceptado
+OK    pago aprobado embebido: aprobado true
+OK    evento publicado (outbox): true
+OK    carrito borrado de Redis: 0
+OK    pedido.aceptado en el stream: 1
+
+== 7. ms-recomendaciones registra la compra en Neo4j
+OK    compra en el grafo: 2
+OK    sugerencias por REST: True similares
+OK    sugerencias en la página de inicio: 1
+
+== 8. ms-tracking simula el recorrido (Cassandra)
+OK    posición disponible en la web: True True
+      esperando la entrega (unos 45 s)...
+
+== 9. pedido.entregado actualiza MongoDB
+OK    estado en la web: entregado
+OK    fecha_entrega en MongoDB: true
+OK    repartidor REP-0001 libre otra vez: true
+OK    estados en Cassandra: aceptado en_camino en_preparacion entregado 
+OK    posiciones en Cassandra: 16
+OK    TTL de las posiciones (30 días): 1
+
+== Grupos de consumidores (pendientes/lag)
+OK    app-principal: 0/0
+OK    ms-tracking: 0/0
+OK    ms-recomendaciones: 0/0
+
+RESULTADO: todas las comprobaciones pasaron

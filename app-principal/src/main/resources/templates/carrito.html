@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head('Carrito')}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main class="contenedor">
+    <div th:replace="~{fragmentos :: avisos}"></div>
+    <h1>Tu carrito</h1>
+    <div th:if="${carrito.estaVacio()}" class="vacio">
+        <p>Tu carrito está vacío.</p>
+        <a class="boton" th:href="@{/}">Ver restaurantes</a>
+    </div>
+
+    <div th:unless="${carrito.estaVacio()}" class="dos-paneles">
+        <section>
+            <h2><a th:href="@{/restaurantes/{id}(id=${carrito.restaurante.id})}" th:text="${carrito.restaurante.nombre}">Restaurante</a></h2>
+            <table class="tabla">
+                <thead><tr><th>Platillo</th><th>Precio</th><th>Cantidad</th><th>Importe</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="l : ${carrito.lineas}">
+                    <td th:text="${l.platillo.nombre}">Taco</td>
+                    <td th:text="'$' + ${l.platillo.precio}">$22</td>
+                    <td>
+                        <form th:action="@{/carrito/cambiar}" method="post" class="en-linea">
+                            <input type="hidden" name="platilloId" th:value="${l.platillo.platilloId}">
+                            <input type="number" name="cantidad" th:value="${l.cantidad}" min="0" max="50" onchange="this.form.submit()" aria-label="Cantidad">
+                        </form>
+                    </td>
+                    <td th:text="'$' + ${l.importe()}">$66</td>
+                    <td>
+                        <form th:action="@{/carrito/quitar}" method="post" class="en-linea">
+                            <input type="hidden" name="platilloId" th:value="${l.platillo.platilloId}">
+                            <button type="submit" class="enlace">Quitar</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <form th:action="@{/carrito/vaciar}" method="post"><button type="submit" class="enlace">Vaciar carrito</button></form>
+        </section>
+
+        <aside class="resumen">
+            <h2>Pagar</h2>
+            <dl class="totales">
+                <dt>Subtotal</dt><dd th:text="'$' + ${carrito.subtotal}">$66</dd>
+                <dt>Envío</dt><dd th:text="'$' + ${carrito.costoEnvio}">$30</dd>
+                <dt class="total">Total</dt><dd class="total" th:text="'$' + ${carrito.total}">$96</dd>
+            </dl>
+            <form class="formulario" th:action="@{/pedidos}" method="post">
+                <fieldset>
+                    <legend>Entregar en</legend>
+                    <label class="opcion" th:each="d, i : ${cliente.direcciones}">
+                        <input type="radio" name="direccion" th:value="${d.etiqueta}" th:checked="${i.first}">
+                        <span><strong th:text="${d.etiqueta}">casa</strong> · <span th:text="${d.direccion}">Calle</span></span>
+                    </label>
+                </fieldset>
+                <label>Tarjeta (simulada)
+                    <input type="text" name="tarjeta" inputmode="numeric" maxlength="19" placeholder="4111 1111 1111 1111" required>
+                </label>
+                <p class="nota">Pago simulado: una tarjeta que termina en 0000 se rechaza.</p>
+                <button type="submit" class="boton">Confirmar y pagar</button>
+            </form>
+        </aside>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

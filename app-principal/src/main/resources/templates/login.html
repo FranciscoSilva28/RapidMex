@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head('Iniciar sesión')}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main class="contenedor angosto">
+    <div th:replace="~{fragmentos :: avisos}"></div>
+    <h1>Iniciar sesión</h1>
+    <p class="aviso error" th:if="${param.error}">Correo o contraseña incorrectos.</p>
+    <form class="formulario" th:action="@{/login}" method="post">
+        <label>Correo <input type="email" name="correo" required autofocus></label>
+        <label>Contraseña <input type="password" name="contrasena" required></label>
+        <button type="submit" class="boton">Entrar</button>
+    </form>
+    <p>¿No tienes cuenta? <a th:href="@{/registro}">Regístrate</a></p>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

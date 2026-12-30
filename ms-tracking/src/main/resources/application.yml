@@ -1,0 +1,37 @@
+# ms-tracking: Cassandra (seguimiento) y Redis (eventos)
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ms-tracking
+  cassandra:
+    contact-points: ${CASSANDRA_HOST:localhost}:9042
+    local-datacenter: datacenter1
+    keyspace-name: tracking
+    request:
+      timeout: 5s
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+      password: ${REDIS_PASSWORD}
+      timeout: 5s
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      write-dates-as-timestamps: false
+
+# Duración del recorrido simulado: unos 45 segundos con estos valores
+rapidmex:
+  simulacion:
+    preparacion: 5s     # de aceptado a en_preparacion
+    salida: 5s          # de en_preparacion a en_camino
+    intervalo: 2s       # entre posiciones GPS
+    puntos: 15
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

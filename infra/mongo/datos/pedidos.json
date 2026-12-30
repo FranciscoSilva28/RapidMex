@@ -1,0 +1,1854 @@
+[
+ {
+  "_id": "PED-2025-00003",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-01-27T13:09:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0004",
+   "nombre": "Diego Herrera Castro"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0006",
+   "nombre": "Café Literario"
+  },
+  "repartidor_id": "REP-0001",
+  "productos": [
+   {
+    "platillo_id": "PLA-0006-04",
+    "nombre": "Pastel de zanahoria",
+    "cantidad": 4,
+    "precio_unitario": 70
+   },
+   {
+    "platillo_id": "PLA-0006-01",
+    "nombre": "Capuchino",
+    "cantidad": 4,
+    "precio_unitario": 55
+   }
+  ],
+  "totales": {
+   "subtotal": 500,
+   "costo_envio": 0,
+   "descuento": 0,
+   "total": 500
+  },
+  "pago": {
+   "monto": 500,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-01-27T13:09:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00004",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-01-19T11:45:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0007",
+   "nombre": "Valeria Ortiz Nava"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0008",
+   "nombre": "Thai Garden"
+  },
+  "repartidor_id": "REP-0005",
+  "productos": [
+   {
+    "platillo_id": "PLA-0008-04",
+    "nombre": "Té tailandés",
+    "cantidad": 3,
+    "precio_unitario": 50
+   },
+   {
+    "platillo_id": "PLA-0008-03",
+    "nombre": "Rollos primavera",
+    "cantidad": 2,
+    "precio_unitario": 80
+   },
+   {
+    "platillo_id": "PLA-0008-01",
+    "nombre": "Pad thai",
+    "cantidad": 3,
+    "precio_unitario": 160
+   },
+   {
+    "platillo_id": "PLA-0008-02",
+    "nombre": "Curry verde",
+    "cantidad": 3,
+    "precio_unitario": 175
+   }
+  ],
+  "totales": {
+   "subtotal": 1315,
+   "costo_envio": 0,
+   "descuento": 50,
+   "total": 1265
+  },
+  "pago": {
+   "monto": 1265,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-01-19T11:45:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00006",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-02-19T05:23:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0005",
+   "nombre": "Sofía Ramírez Torres"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0006",
+   "nombre": "Café Literario"
+  },
+  "repartidor_id": "REP-0010",
+  "productos": [
+   {
+    "platillo_id": "PLA-0006-04",
+    "nombre": "Pastel de zanahoria",
+    "cantidad": 2,
+    "precio_unitario": 70
+   },
+   {
+    "platillo_id": "PLA-0006-01",
+    "nombre": "Capuchino",
+    "cantidad": 4,
+    "precio_unitario": 55
+   },
+   {
+    "platillo_id": "PLA-0006-02",
+    "nombre": "Croissant",
+    "cantidad": 3,
+    "precio_unitario": 45
+   }
+  ],
+  "totales": {
+   "subtotal": 495,
+   "costo_envio": 29,
+   "descuento": 0,
+   "total": 524
+  },
+  "pago": {
+   "monto": 524,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-02-19T05:23:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00009",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-05-12T05:12:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0003",
+   "nombre": "Laura Pérez Díaz"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0007",
+   "nombre": "El Rincón Libanés"
+  },
+  "repartidor_id": "REP-0006",
+  "productos": [
+   {
+    "platillo_id": "PLA-0007-02",
+    "nombre": "Hummus",
+    "cantidad": 3,
+    "precio_unitario": 85
+   },
+   {
+    "platillo_id": "PLA-0007-04",
+    "nombre": "Falafel",
+    "cantidad": 2,
+    "precio_unitario": 95
+   }
+  ],
+  "totales": {
+   "subtotal": 445,
+   "costo_envio": 29,
+   "descuento": 30,
+   "total": 444
+  },
+  "pago": {
+   "monto": 444,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-05-12T05:12:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00010",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-06-18T00:25:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0004",
+   "nombre": "Diego Herrera Castro"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0009",
+   "nombre": "Mariscos La Ola"
+  },
+  "repartidor_id": "REP-0003",
+  "productos": [
+   {
+    "platillo_id": "PLA-0009-04",
+    "nombre": "Agua de jamaica",
+    "cantidad": 4,
+    "precio_unitario": 30
+   },
+   {
+    "platillo_id": "PLA-0009-02",
+    "nombre": "Tostada de atún",
+    "cantidad": 2,
+    "precio_unitario": 70
+   }
+  ],
+  "totales": {
+   "subtotal": 260,
+   "costo_envio": 29,
+   "descuento": 20,
+   "total": 269
+  },
+  "pago": {
+   "monto": 269,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-06-18T00:25:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00011",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-01-01T14:23:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0003",
+   "nombre": "Laura Pérez Díaz"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0001",
+   "nombre": "Tacos El Güero"
+  },
+  "repartidor_id": "REP-0009",
+  "productos": [
+   {
+    "platillo_id": "PLA-0001-01",
+    "nombre": "Taco de bistec",
+    "cantidad": 3,
+    "precio_unitario": 25
+   }
+  ],
+  "totales": {
+   "subtotal": 75,
+   "costo_envio": 25,
+   "descuento": 0,
+   "total": 100
+  },
+  "pago": {
+   "monto": 100,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-01-01T14:23:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00012",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-04-20T15:19:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0005",
+   "nombre": "Sofía Ramírez Torres"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0009",
+   "nombre": "Mariscos La Ola"
+  },
+  "repartidor_id": "REP-0007",
+  "productos": [
+   {
+    "platillo_id": "PLA-0009-03",
+    "nombre": "Filete a la diabla",
+    "cantidad": 4,
+    "precio_unitario": 195
+   }
+  ],
+  "totales": {
+   "subtotal": 780,
+   "costo_envio": 35,
+   "descuento": 50,
+   "total": 765
+  },
+  "pago": {
+   "monto": 765,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-04-20T15:19:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00013",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-03-04T01:43:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0008",
+   "nombre": "Jorge Luna Ríos"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0010",
+   "nombre": "Pollos El Rey"
+  },
+  "repartidor_id": "REP-0004",
+  "productos": [
+   {
+    "platillo_id": "PLA-0010-03",
+    "nombre": "Arrachera",
+    "cantidad": 1,
+    "precio_unitario": 230
+   }
+  ],
+  "totales": {
+   "subtotal": 230,
+   "costo_envio": 29,
+   "descuento": 0,
+   "total": 259
+  },
+  "pago": {
+   "monto": 259,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-03-04T01:43:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00014",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-06-03T21:52:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0003",
+   "nombre": "Laura Pérez Díaz"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0009",
+   "nombre": "Mariscos La Ola"
+  },
+  "repartidor_id": "REP-0002",
+  "productos": [
+   {
+    "platillo_id": "PLA-0009-01",
+    "nombre": "Coctel de camarón",
+    "cantidad": 1,
+    "precio_unitario": 155
+   }
+  ],
+  "totales": {
+   "subtotal": 155,
+   "costo_envio": 35,
+   "descuento": 0,
+   "total": 190
+  },
+  "pago": {
+   "monto": 190,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-06-03T21:52:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00015",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-01-10T05:27:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0008",
+   "nombre": "Jorge Luna Ríos"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0004",
+   "nombre": "Birriería El Compadre"
+  },
+  "repartidor_id": "REP-0006",
+  "productos": [
+   {
+    "platillo_id": "PLA-0004-03",
+    "nombre": "Quesabirria",
+    "cantidad": 3,
+    "precio_unitario": 40
+   },
+   {
+    "platillo_id": "PLA-0004-02",
+    "nombre": "Consomé",
+    "cantidad": 3,
+    "precio_unitario": 45
+   },
+   {
+    "platillo_id": "PLA-0004-01",
+    "nombre": "Taco de birria",
+    "cantidad": 1,
+    "precio_unitario": 30
+   },
+   {
+    "platillo_id": "PLA-0004-04",
+    "nombre": "Refresco",
+    "cantidad": 2,
+    "precio_unitario": 20
+   }
+  ],
+  "totales": {
+   "subtotal": 325,
+   "costo_envio": 0,
+   "descuento": 20,
+   "total": 305
+  },
+  "pago": {
+   "monto": 305,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-01-10T05:27:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00017",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-01-25T10:11:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0010",
+   "nombre": "Ricardo Salas Vega"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0010",
+   "nombre": "Pollos El Rey"
+  },
+  "repartidor_id": "REP-0007",
+  "productos": [
+   {
+    "platillo_id": "PLA-0010-02",
+    "nombre": "Medio pollo",
+    "cantidad": 4,
+    "precio_unitario": 125
+   },
+   {
+    "platillo_id": "PLA-0010-03",
+    "nombre": "Arrachera",
+    "cantidad": 1,
+    "precio_unitario": 230
+   },
+   {
+    "platillo_id": "PLA-0010-04",
+    "nombre": "Frijoles charros",
+    "cantidad": 4,
+    "precio_unitario": 45
+   },
+   {
+    "platillo_id": "PLA-0010-01",
+    "nombre": "Pollo entero asado",
+    "cantidad": 1,
+    "precio_unitario": 220
+   }
+  ],
+  "totales": {
+   "subtotal": 1130,
+   "costo_envio": 19,
+   "descuento": 0,
+   "total": 1149
+  },
+  "pago": {
+   "monto": 1149,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-01-25T10:11:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00018",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-01-16T06:33:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0008",
+   "nombre": "Jorge Luna Ríos"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0007",
+   "nombre": "El Rincón Libanés"
+  },
+  "repartidor_id": "REP-0008",
+  "productos": [
+   {
+    "platillo_id": "PLA-0007-01",
+    "nombre": "Kebab de cordero",
+    "cantidad": 4,
+    "precio_unitario": 190
+   },
+   {
+    "platillo_id": "PLA-0007-04",
+    "nombre": "Falafel",
+    "cantidad": 1,
+    "precio_unitario": 95
+   },
+   {
+    "platillo_id": "PLA-0007-03",
+    "nombre": "Tabule",
+    "cantidad": 2,
+    "precio_unitario": 75
+   },
+   {
+    "platillo_id": "PLA-0007-02",
+    "nombre": "Hummus",
+    "cantidad": 1,
+    "precio_unitario": 85
+   }
+  ],
+  "totales": {
+   "subtotal": 1090,
+   "costo_envio": 25,
+   "descuento": 20,
+   "total": 1095
+  },
+  "pago": {
+   "monto": 1095,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-01-16T06:33:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00019",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-01-16T21:51:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0010",
+   "nombre": "Ricardo Salas Vega"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0003",
+   "nombre": "La Pizzería Romana"
+  },
+  "repartidor_id": "REP-0002",
+  "productos": [
+   {
+    "platillo_id": "PLA-0003-02",
+    "nombre": "Pizza pepperoni",
+    "cantidad": 4,
+    "precio_unitario": 210
+   }
+  ],
+  "totales": {
+   "subtotal": 840,
+   "costo_envio": 29,
+   "descuento": 20,
+   "total": 849
+  },
+  "pago": {
+   "monto": 849,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-01-16T21:51:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00022",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-04-25T11:25:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0008",
+   "nombre": "Jorge Luna Ríos"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0005",
+   "nombre": "Burger District"
+  },
+  "repartidor_id": "REP-0009",
+  "productos": [
+   {
+    "platillo_id": "PLA-0005-01",
+    "nombre": "Hamburguesa clásica",
+    "cantidad": 1,
+    "precio_unitario": 120
+   },
+   {
+    "platillo_id": "PLA-0005-03",
+    "nombre": "Burger BBQ doble",
+    "cantidad": 2,
+    "precio_unitario": 175
+   },
+   {
+    "platillo_id": "PLA-0005-05",
+    "nombre": "Malteada",
+    "cantidad": 2,
+    "precio_unitario": 70
+   },
+   {
+    "platillo_id": "PLA-0005-02",
+    "nombre": "Burger Vegana",
+    "cantidad": 1,
+    "precio_unitario": 145
+   }
+  ],
+  "totales": {
+   "subtotal": 755,
+   "costo_envio": 19,
+   "descuento": 30,
+   "total": 744
+  },
+  "pago": {
+   "monto": 744,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-04-25T11:25:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00024",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-03-26T09:36:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0001",
+   "nombre": "Ana García López"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0004",
+   "nombre": "Birriería El Compadre"
+  },
+  "repartidor_id": "REP-0003",
+  "productos": [
+   {
+    "platillo_id": "PLA-0004-01",
+    "nombre": "Taco de birria",
+    "cantidad": 2,
+    "precio_unitario": 30
+   },
+   {
+    "platillo_id": "PLA-0004-04",
+    "nombre": "Refresco",
+    "cantidad": 2,
+    "precio_unitario": 20
+   },
+   {
+    "platillo_id": "PLA-0004-03",
+    "nombre": "Quesabirria",
+    "cantidad": 4,
+    "precio_unitario": 40
+   }
+  ],
+  "totales": {
+   "subtotal": 260,
+   "costo_envio": 29,
+   "descuento": 0,
+   "total": 289
+  },
+  "pago": {
+   "monto": 289,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-03-26T09:36:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00026",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-04-10T00:57:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0009",
+   "nombre": "Fernanda Cruz Molina"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0006",
+   "nombre": "Café Literario"
+  },
+  "repartidor_id": "REP-0004",
+  "productos": [
+   {
+    "platillo_id": "PLA-0006-02",
+    "nombre": "Croissant",
+    "cantidad": 1,
+    "precio_unitario": 45
+   },
+   {
+    "platillo_id": "PLA-0006-04",
+    "nombre": "Pastel de zanahoria",
+    "cantidad": 3,
+    "precio_unitario": 70
+   }
+  ],
+  "totales": {
+   "subtotal": 255,
+   "costo_envio": 19,
+   "descuento": 20,
+   "total": 254
+  },
+  "pago": {
+   "monto": 254,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-04-10T00:57:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00027",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-05-27T02:28:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0002",
+   "nombre": "Carlos Mendoza Ruiz"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0006",
+   "nombre": "Café Literario"
+  },
+  "repartidor_id": "REP-0003",
+  "productos": [
+   {
+    "platillo_id": "PLA-0006-04",
+    "nombre": "Pastel de zanahoria",
+    "cantidad": 2,
+    "precio_unitario": 70
+   }
+  ],
+  "totales": {
+   "subtotal": 140,
+   "costo_envio": 35,
+   "descuento": 50,
+   "total": 125
+  },
+  "pago": {
+   "monto": 125,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-05-27T02:28:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00028",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-05-21T04:05:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0002",
+   "nombre": "Carlos Mendoza Ruiz"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0001",
+   "nombre": "Tacos El Güero"
+  },
+  "repartidor_id": "REP-0006",
+  "productos": [
+   {
+    "platillo_id": "PLA-0001-02",
+    "nombre": "Taco de suadero",
+    "cantidad": 1,
+    "precio_unitario": 25
+   },
+   {
+    "platillo_id": "PLA-0001-03",
+    "nombre": "Taco de pastor",
+    "cantidad": 4,
+    "precio_unitario": 22
+   }
+  ],
+  "totales": {
+   "subtotal": 113,
+   "costo_envio": 35,
+   "descuento": 0,
+   "total": 148
+  },
+  "pago": {
+   "monto": 148,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-05-21T04:05:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00029",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-01-07T04:09:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0001",
+   "nombre": "Ana García López"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0005",
+   "nombre": "Burger District"
+  },
+  "repartidor_id": "REP-0004",
+  "productos": [
+   {
+    "platillo_id": "PLA-0005-04",
+    "nombre": "Papas fritas",
+    "cantidad": 3,
+    "precio_unitario": 60
+   },
+   {
+    "platillo_id": "PLA-0005-03",
+    "nombre": "Burger BBQ doble",
+    "cantidad": 4,
+    "precio_unitario": 175
+   },
+   {
+    "platillo_id": "PLA-0005-01",
+    "nombre": "Hamburguesa clásica",
+    "cantidad": 2,
+    "precio_unitario": 120
+   },
+   {
+    "platillo_id": "PLA-0005-05",
+    "nombre": "Malteada",
+    "cantidad": 1,
+    "precio_unitario": 70
+   }
+  ],
+  "totales": {
+   "subtotal": 1190,
+   "costo_envio": 0,
+   "descuento": 50,
+   "total": 1140
+  },
+  "pago": {
+   "monto": 1140,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-01-07T04:09:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00031",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-04-21T04:02:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0009",
+   "nombre": "Fernanda Cruz Molina"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0002",
+   "nombre": "Sushi Nakamura"
+  },
+  "repartidor_id": "REP-0002",
+  "productos": [
+   {
+    "platillo_id": "PLA-0002-01",
+    "nombre": "California roll",
+    "cantidad": 2,
+    "precio_unitario": 140
+   },
+   {
+    "platillo_id": "PLA-0002-03",
+    "nombre": "Sashimi de salmón",
+    "cantidad": 3,
+    "precio_unitario": 210
+   },
+   {
+    "platillo_id": "PLA-0002-04",
+    "nombre": "Ramen tonkotsu",
+    "cantidad": 4,
+    "precio_unitario": 165
+   }
+  ],
+  "totales": {
+   "subtotal": 1570,
+   "costo_envio": 25,
+   "descuento": 0,
+   "total": 1595
+  },
+  "pago": {
+   "monto": 1595,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-04-21T04:02:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00032",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-05-03T22:09:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0005",
+   "nombre": "Sofía Ramírez Torres"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0010",
+   "nombre": "Pollos El Rey"
+  },
+  "repartidor_id": "REP-0002",
+  "productos": [
+   {
+    "platillo_id": "PLA-0010-03",
+    "nombre": "Arrachera",
+    "cantidad": 2,
+    "precio_unitario": 230
+   }
+  ],
+  "totales": {
+   "subtotal": 460,
+   "costo_envio": 35,
+   "descuento": 30,
+   "total": 465
+  },
+  "pago": {
+   "monto": 465,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-05-03T22:09:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00033",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-05-07T02:26:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0004",
+   "nombre": "Diego Herrera Castro"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0003",
+   "nombre": "La Pizzería Romana"
+  },
+  "repartidor_id": "REP-0009",
+  "productos": [
+   {
+    "platillo_id": "PLA-0003-04",
+    "nombre": "Pan con ajo",
+    "cantidad": 3,
+    "precio_unitario": 55
+   },
+   {
+    "platillo_id": "PLA-0003-02",
+    "nombre": "Pizza pepperoni",
+    "cantidad": 1,
+    "precio_unitario": 210
+   },
+   {
+    "platillo_id": "PLA-0003-05",
+    "nombre": "Refresco",
+    "cantidad": 1,
+    "precio_unitario": 25
+   }
+  ],
+  "totales": {
+   "subtotal": 400,
+   "costo_envio": 29,
+   "descuento": 50,
+   "total": 379
+  },
+  "pago": {
+   "monto": 379,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-05-07T02:26:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00036",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-01-09T22:43:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0009",
+   "nombre": "Fernanda Cruz Molina"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0005",
+   "nombre": "Burger District"
+  },
+  "repartidor_id": "REP-0008",
+  "productos": [
+   {
+    "platillo_id": "PLA-0005-05",
+    "nombre": "Malteada",
+    "cantidad": 3,
+    "precio_unitario": 70
+   },
+   {
+    "platillo_id": "PLA-0005-01",
+    "nombre": "Hamburguesa clásica",
+    "cantidad": 2,
+    "precio_unitario": 120
+   }
+  ],
+  "totales": {
+   "subtotal": 450,
+   "costo_envio": 35,
+   "descuento": 0,
+   "total": 485
+  },
+  "pago": {
+   "monto": 485,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-01-09T22:43:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00037",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-01-03T02:44:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0009",
+   "nombre": "Fernanda Cruz Molina"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0010",
+   "nombre": "Pollos El Rey"
+  },
+  "repartidor_id": "REP-0010",
+  "productos": [
+   {
+    "platillo_id": "PLA-0010-03",
+    "nombre": "Arrachera",
+    "cantidad": 3,
+    "precio_unitario": 230
+   },
+   {
+    "platillo_id": "PLA-0010-04",
+    "nombre": "Frijoles charros",
+    "cantidad": 3,
+    "precio_unitario": 45
+   },
+   {
+    "platillo_id": "PLA-0010-01",
+    "nombre": "Pollo entero asado",
+    "cantidad": 4,
+    "precio_unitario": 220
+   },
+   {
+    "platillo_id": "PLA-0010-02",
+    "nombre": "Medio pollo",
+    "cantidad": 4,
+    "precio_unitario": 125
+   }
+  ],
+  "totales": {
+   "subtotal": 2205,
+   "costo_envio": 35,
+   "descuento": 20,
+   "total": 2220
+  },
+  "pago": {
+   "monto": 2220,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-01-03T02:44:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00038",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-01-11T17:59:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0010",
+   "nombre": "Ricardo Salas Vega"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0002",
+   "nombre": "Sushi Nakamura"
+  },
+  "repartidor_id": "REP-0005",
+  "productos": [
+   {
+    "platillo_id": "PLA-0002-04",
+    "nombre": "Ramen tonkotsu",
+    "cantidad": 1,
+    "precio_unitario": 165
+   },
+   {
+    "platillo_id": "PLA-0002-02",
+    "nombre": "Dragon roll",
+    "cantidad": 1,
+    "precio_unitario": 185
+   },
+   {
+    "platillo_id": "PLA-0002-03",
+    "nombre": "Sashimi de salmón",
+    "cantidad": 1,
+    "precio_unitario": 210
+   },
+   {
+    "platillo_id": "PLA-0002-01",
+    "nombre": "California roll",
+    "cantidad": 1,
+    "precio_unitario": 140
+   }
+  ],
+  "totales": {
+   "subtotal": 700,
+   "costo_envio": 0,
+   "descuento": 0,
+   "total": 700
+  },
+  "pago": {
+   "monto": 700,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-01-11T17:59:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00039",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-06-09T20:15:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0001",
+   "nombre": "Ana García López"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0010",
+   "nombre": "Pollos El Rey"
+  },
+  "repartidor_id": "REP-0004",
+  "productos": [
+   {
+    "platillo_id": "PLA-0010-03",
+    "nombre": "Arrachera",
+    "cantidad": 2,
+    "precio_unitario": 230
+   },
+   {
+    "platillo_id": "PLA-0010-02",
+    "nombre": "Medio pollo",
+    "cantidad": 4,
+    "precio_unitario": 125
+   },
+   {
+    "platillo_id": "PLA-0010-01",
+    "nombre": "Pollo entero asado",
+    "cantidad": 1,
+    "precio_unitario": 220
+   }
+  ],
+  "totales": {
+   "subtotal": 1180,
+   "costo_envio": 25,
+   "descuento": 50,
+   "total": 1155
+  },
+  "pago": {
+   "monto": 1155,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-06-09T20:15:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00042",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-04-30T21:39:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0009",
+   "nombre": "Fernanda Cruz Molina"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0001",
+   "nombre": "Tacos El Güero"
+  },
+  "repartidor_id": "REP-0005",
+  "productos": [
+   {
+    "platillo_id": "PLA-0001-05",
+    "nombre": "Refresco",
+    "cantidad": 4,
+    "precio_unitario": 20
+   },
+   {
+    "platillo_id": "PLA-0001-04",
+    "nombre": "Quesadilla",
+    "cantidad": 3,
+    "precio_unitario": 35
+   },
+   {
+    "platillo_id": "PLA-0001-03",
+    "nombre": "Taco de pastor",
+    "cantidad": 3,
+    "precio_unitario": 22
+   },
+   {
+    "platillo_id": "PLA-0001-02",
+    "nombre": "Taco de suadero",
+    "cantidad": 4,
+    "precio_unitario": 25
+   }
+  ],
+  "totales": {
+   "subtotal": 351,
+   "costo_envio": 29,
+   "descuento": 20,
+   "total": 360
+  },
+  "pago": {
+   "monto": 360,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-04-30T21:39:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00044",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-05-18T00:11:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0004",
+   "nombre": "Diego Herrera Castro"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0001",
+   "nombre": "Tacos El Güero"
+  },
+  "repartidor_id": "REP-0007",
+  "productos": [
+   {
+    "platillo_id": "PLA-0001-04",
+    "nombre": "Quesadilla",
+    "cantidad": 4,
+    "precio_unitario": 35
+   },
+   {
+    "platillo_id": "PLA-0001-06",
+    "nombre": "Agua de horchata",
+    "cantidad": 4,
+    "precio_unitario": 25
+   }
+  ],
+  "totales": {
+   "subtotal": 240,
+   "costo_envio": 29,
+   "descuento": 0,
+   "total": 269
+  },
+  "pago": {
+   "monto": 269,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-05-18T00:11:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00045",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-05-02T19:51:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0010",
+   "nombre": "Ricardo Salas Vega"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0009",
+   "nombre": "Mariscos La Ola"
+  },
+  "repartidor_id": "REP-0010",
+  "productos": [
+   {
+    "platillo_id": "PLA-0009-04",
+    "nombre": "Agua de jamaica",
+    "cantidad": 3,
+    "precio_unitario": 30
+   },
+   {
+    "platillo_id": "PLA-0009-02",
+    "nombre": "Tostada de atún",
+    "cantidad": 1,
+    "precio_unitario": 70
+   },
+   {
+    "platillo_id": "PLA-0009-03",
+    "nombre": "Filete a la diabla",
+    "cantidad": 3,
+    "precio_unitario": 195
+   }
+  ],
+  "totales": {
+   "subtotal": 745,
+   "costo_envio": 19,
+   "descuento": 20,
+   "total": 744
+  },
+  "pago": {
+   "monto": 744,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-05-02T19:51:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00047",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-06-26T10:38:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0010",
+   "nombre": "Ricardo Salas Vega"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0006",
+   "nombre": "Café Literario"
+  },
+  "repartidor_id": "REP-0001",
+  "productos": [
+   {
+    "platillo_id": "PLA-0006-03",
+    "nombre": "Sándwich de pavo",
+    "cantidad": 2,
+    "precio_unitario": 95
+   },
+   {
+    "platillo_id": "PLA-0006-02",
+    "nombre": "Croissant",
+    "cantidad": 4,
+    "precio_unitario": 45
+   },
+   {
+    "platillo_id": "PLA-0006-04",
+    "nombre": "Pastel de zanahoria",
+    "cantidad": 3,
+    "precio_unitario": 70
+   }
+  ],
+  "totales": {
+   "subtotal": 580,
+   "costo_envio": 29,
+   "descuento": 20,
+   "total": 589
+  },
+  "pago": {
+   "monto": 589,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-06-26T10:38:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00048",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-06-12T17:57:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0005",
+   "nombre": "Sofía Ramírez Torres"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0009",
+   "nombre": "Mariscos La Ola"
+  },
+  "repartidor_id": "REP-0008",
+  "productos": [
+   {
+    "platillo_id": "PLA-0009-04",
+    "nombre": "Agua de jamaica",
+    "cantidad": 2,
+    "precio_unitario": 30
+   }
+  ],
+  "totales": {
+   "subtotal": 60,
+   "costo_envio": 19,
+   "descuento": 0,
+   "total": 79
+  },
+  "pago": {
+   "monto": 79,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-06-12T17:57:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00049",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-02-23T10:32:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0008",
+   "nombre": "Jorge Luna Ríos"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0008",
+   "nombre": "Thai Garden"
+  },
+  "repartidor_id": "REP-0004",
+  "productos": [
+   {
+    "platillo_id": "PLA-0008-04",
+    "nombre": "Té tailandés",
+    "cantidad": 4,
+    "precio_unitario": 50
+   }
+  ],
+  "totales": {
+   "subtotal": 200,
+   "costo_envio": 19,
+   "descuento": 20,
+   "total": 199
+  },
+  "pago": {
+   "monto": 199,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-02-23T10:32:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00051",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-06-19T00:33:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0008",
+   "nombre": "Jorge Luna Ríos"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0009",
+   "nombre": "Mariscos La Ola"
+  },
+  "repartidor_id": "REP-0007",
+  "productos": [
+   {
+    "platillo_id": "PLA-0009-04",
+    "nombre": "Agua de jamaica",
+    "cantidad": 2,
+    "precio_unitario": 30
+   },
+   {
+    "platillo_id": "PLA-0009-03",
+    "nombre": "Filete a la diabla",
+    "cantidad": 1,
+    "precio_unitario": 195
+   }
+  ],
+  "totales": {
+   "subtotal": 255,
+   "costo_envio": 0,
+   "descuento": 0,
+   "total": 255
+  },
+  "pago": {
+   "monto": 255,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-06-19T00:33:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00052",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-02-25T17:37:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0005",
+   "nombre": "Sofía Ramírez Torres"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0006",
+   "nombre": "Café Literario"
+  },
+  "repartidor_id": "REP-0001",
+  "productos": [
+   {
+    "platillo_id": "PLA-0006-03",
+    "nombre": "Sándwich de pavo",
+    "cantidad": 2,
+    "precio_unitario": 95
+   },
+   {
+    "platillo_id": "PLA-0006-01",
+    "nombre": "Capuchino",
+    "cantidad": 2,
+    "precio_unitario": 55
+   },
+   {
+    "platillo_id": "PLA-0006-02",
+    "nombre": "Croissant",
+    "cantidad": 4,
+    "precio_unitario": 45
+   }
+  ],
+  "totales": {
+   "subtotal": 480,
+   "costo_envio": 35,
+   "descuento": 0,
+   "total": 515
+  },
+  "pago": {
+   "monto": 515,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-02-25T17:37:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00054",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-03-02T04:10:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0007",
+   "nombre": "Valeria Ortiz Nava"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0003",
+   "nombre": "La Pizzería Romana"
+  },
+  "repartidor_id": "REP-0002",
+  "productos": [
+   {
+    "platillo_id": "PLA-0003-04",
+    "nombre": "Pan con ajo",
+    "cantidad": 4,
+    "precio_unitario": 55
+   },
+   {
+    "platillo_id": "PLA-0003-05",
+    "nombre": "Refresco",
+    "cantidad": 2,
+    "precio_unitario": 25
+   },
+   {
+    "platillo_id": "PLA-0003-01",
+    "nombre": "Pizza margarita",
+    "cantidad": 2,
+    "precio_unitario": 180
+   },
+   {
+    "platillo_id": "PLA-0003-03",
+    "nombre": "Lasaña",
+    "cantidad": 1,
+    "precio_unitario": 165
+   }
+  ],
+  "totales": {
+   "subtotal": 795,
+   "costo_envio": 29,
+   "descuento": 0,
+   "total": 824
+  },
+  "pago": {
+   "monto": 824,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-03-02T04:10:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00055",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-04-15T19:16:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0007",
+   "nombre": "Valeria Ortiz Nava"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0008",
+   "nombre": "Thai Garden"
+  },
+  "repartidor_id": "REP-0005",
+  "productos": [
+   {
+    "platillo_id": "PLA-0008-01",
+    "nombre": "Pad thai",
+    "cantidad": 4,
+    "precio_unitario": 160
+   },
+   {
+    "platillo_id": "PLA-0008-02",
+    "nombre": "Curry verde",
+    "cantidad": 3,
+    "precio_unitario": 175
+   },
+   {
+    "platillo_id": "PLA-0008-04",
+    "nombre": "Té tailandés",
+    "cantidad": 2,
+    "precio_unitario": 50
+   },
+   {
+    "platillo_id": "PLA-0008-03",
+    "nombre": "Rollos primavera",
+    "cantidad": 4,
+    "precio_unitario": 80
+   }
+  ],
+  "totales": {
+   "subtotal": 1585,
+   "costo_envio": 19,
+   "descuento": 0,
+   "total": 1604
+  },
+  "pago": {
+   "monto": 1604,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-04-15T19:16:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00056",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-02-07T09:34:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0001",
+   "nombre": "Ana García López"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0004",
+   "nombre": "Birriería El Compadre"
+  },
+  "repartidor_id": "REP-0005",
+  "productos": [
+   {
+    "platillo_id": "PLA-0004-04",
+    "nombre": "Refresco",
+    "cantidad": 4,
+    "precio_unitario": 20
+   },
+   {
+    "platillo_id": "PLA-0004-02",
+    "nombre": "Consomé",
+    "cantidad": 3,
+    "precio_unitario": 45
+   }
+  ],
+  "totales": {
+   "subtotal": 215,
+   "costo_envio": 19,
+   "descuento": 50,
+   "total": 184
+  },
+  "pago": {
+   "monto": 184,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-02-07T09:34:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00057",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-05-15T07:04:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0005",
+   "nombre": "Sofía Ramírez Torres"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0002",
+   "nombre": "Sushi Nakamura"
+  },
+  "repartidor_id": "REP-0006",
+  "productos": [
+   {
+    "platillo_id": "PLA-0002-05",
+    "nombre": "Té verde",
+    "cantidad": 4,
+    "precio_unitario": 35
+   },
+   {
+    "platillo_id": "PLA-0002-03",
+    "nombre": "Sashimi de salmón",
+    "cantidad": 1,
+    "precio_unitario": 210
+   }
+  ],
+  "totales": {
+   "subtotal": 350,
+   "costo_envio": 25,
+   "descuento": 0,
+   "total": 375
+  },
+  "pago": {
+   "monto": 375,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-05-15T07:04:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00058",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-01-19T04:09:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0002",
+   "nombre": "Carlos Mendoza Ruiz"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0007",
+   "nombre": "El Rincón Libanés"
+  },
+  "repartidor_id": "REP-0006",
+  "productos": [
+   {
+    "platillo_id": "PLA-0007-02",
+    "nombre": "Hummus",
+    "cantidad": 2,
+    "precio_unitario": 85
+   }
+  ],
+  "totales": {
+   "subtotal": 170,
+   "costo_envio": 19,
+   "descuento": 0,
+   "total": 189
+  },
+  "pago": {
+   "monto": 189,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-01-19T04:09:00Z"
+   }
+  }
+ },
+ {
+  "_id": "PED-2025-00059",
+  "estado": "entregado",
+  "fecha_creacion": {
+   "$date": "2025-04-17T02:46:00Z"
+  },
+  "cliente": {
+   "cliente_id": "CLI-0009",
+   "nombre": "Fernanda Cruz Molina"
+  },
+  "restaurante": {
+   "restaurante_id": "REST-0010",
+   "nombre": "Pollos El Rey"
+  },
+  "repartidor_id": "REP-0006",
+  "productos": [
+   {
+    "platillo_id": "PLA-0010-03",
+    "nombre": "Arrachera",
+    "cantidad": 1,
+    "precio_unitario": 230
+   },
+   {
+    "platillo_id": "PLA-0010-01",
+    "nombre": "Pollo entero asado",
+    "cantidad": 2,
+    "precio_unitario": 220
+   },
+   {
+    "platillo_id": "PLA-0010-04",
+    "nombre": "Frijoles charros",
+    "cantidad": 2,
+    "precio_unitario": 45
+   },
+   {
+    "platillo_id": "PLA-0010-02",
+    "nombre": "Medio pollo",
+    "cantidad": 3,
+    "precio_unitario": 125
+   }
+  ],
+  "totales": {
+   "subtotal": 1135,
+   "costo_envio": 29,
+   "descuento": 0,
+   "total": 1164
+  },
+  "pago": {
+   "monto": 1164,
+   "estado": "aprobado",
+   "fecha": {
+    "$date": "2025-04-17T02:46:00Z"
+   }
+  }
+ }
+]

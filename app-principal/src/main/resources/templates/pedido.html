@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head(${pedido.id})}"></head>
+<body>
+<header th:replace="~{fragmentos :: menu}"></header>
+<main class="contenedor">
+    <div th:replace="~{fragmentos :: avisos}"></div>
+    <p><a th:href="@{/pedidos}">← Mis pedidos</a></p>
+    <h1>Pedido <span th:text="${pedido.id}">PED</span>
+        <span id="estado" class="estado" th:classappend="${pedido.estado}" th:text="${@vista.estado(pedido.estado)}">Aceptado</span></h1>
+    <p class="nota" th:text="${pedido.restaurante.nombre} + ' · ' + ${@vista.fecha(pedido.fechaCreacion)}">Restaurante</p>
+
+    <div class="dos-paneles">
+        <section>
+            <table class="tabla">
+                <thead><tr><th>Platillo</th><th>Cantidad</th><th>Precio</th><th>Importe</th></tr></thead>
+                <tbody>
+                <tr th:each="x : ${pedido.productos}">
+                    <td th:text="${x.nombre}">Taco</td>
+                    <td th:text="${x.cantidad}">3</td>
+                    <td th:text="'$' + ${x.precioUnitario}">$22</td>
+                    <td th:text="'$' + ${x.importe()}">$66</td>
+                </tr>
+                </tbody>
+            </table>
+            <dl class="totales">
+                <dt>Subtotal</dt><dd th:text="'$' + ${pedido.totales.subtotal}">$66</dd>
+                <dt>Envío</dt><dd th:text="'$' + ${pedido.totales.costoEnvio}">$30</dd>
+                <dt class="total">Total</dt><dd class="total" th:text="'$' + ${pedido.totales.total}">$96</dd>
+            </dl>
+            <dl class="datos">
+                <th:block th:if="${pedido.pago}">
+                    <dt>Pago</dt>
+                    <dd th:text="${pedido.pago.estado} + ' · ' + ${@vista.fecha(pedido.pago.fecha)}">aprobado</dd>
+                </th:block>
+                <th:block th:if="${pedido.direccionEntrega}">
+                    <dt>Entrega en</dt><dd th:text="${pedido.direccionEntrega.direccion}">Calle</dd>
+                </th:block>
+                <dt>Repartidor</dt>
+                <dd th:text="${repartidor != null} ? ${repartidor.nombre + ' (' + repartidor.vehiculo.tipo + ')'} : 'Por asignar'">Nombre</dd>
+                <th:block th:if="${pedido.fechaEntrega}">
+                    <dt>Entregado</dt><dd th:text="${@vista.fecha(pedido.fechaEntrega)}">fecha</dd>
+                </th:block>
+            </dl>
+        </section>
+
+        <aside class="resumen" th:unless="${pedido.estado == 'cancelado'}">
+            <h2>Seguimiento</h2>
+            <p id="tracking-aviso" class="nota">Consultando el seguimiento…</p>
+            <div id="mapa" class="mapa" hidden></div>
+            <p id="posicion" class="nota"></p>
+            <ol id="estados" class="linea-tiempo"></ol>
+        </aside>
+    </div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+<th:block th:unless="${pedido.estado == 'cancelado'}">
+    <link rel="stylesheet" th:href="@{/webjars/leaflet/1.9.4/dist/leaflet.css}">
+    <script th:src="@{/webjars/leaflet/1.9.4/dist/leaflet.js}"></script>
+    <script th:inline="javascript">
+        window.RMX_PEDIDO = {
+            url: /*[[@{/pedidos/{id}/seguimiento(id=${pedido.id})}]]*/ '',
+            destino: /*[[${destino}]]*/ null
+        };
+    </script>
+    <script th:src="@{/js/seguimiento.js}"></script>
+</th:block>
+</body>
+</html>

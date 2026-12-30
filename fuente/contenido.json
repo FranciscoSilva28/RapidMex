@@ -1,0 +1,5941 @@
+[
+ {
+  "k": "Heading2",
+  "n": null,
+  "r": [
+   {
+    "t": "Objetivo",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Construir una aplicación web de entregas a domicilio que use cuatro bases de datos NoSQL, cada una en la tarea que mejor resuelve: MongoDB, Redis, Cassandra y Neo4j.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "El proyecto debe demostrar tres cosas:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "2",
+  "r": [
+   {
+    "t": "Un pedido completo, desde el menú hasta la entrega, que pase por las cuatro bases.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "2",
+  "r": [
+   {
+    "t": "Que cada aplicación usa solo sus propias bases y se comunica con las demás por REST o por eventos.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "2",
+  "r": [
+   {
+    "t": "Que el sistema sigue aceptando pedidos cuando falla una aplicación no esencial, y se pone al día cuando esta regresa.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Quedan fuera del alcance los pagos reales, la aplicación móvil y los mapas con rutas reales. El cobro y el GPS de los repartidores se simulan.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading2",
+  "n": null,
+  "r": [
+   {
+    "t": "Descripción de la aplicación",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "RapidMex conecta a clientes, restaurantes y repartidores. Extiende el dominio de la Práctica 09, que ya modela clientes, restaurantes, repartidores, pedidos y seguimiento en MongoDB.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "El cliente puede:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "3",
+  "r": [
+   {
+    "t": "Registrarse, iniciar sesión y guardar sus direcciones.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "3",
+  "r": [
+   {
+    "t": "Buscar restaurantes y consultar sus menús.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "3",
+  "r": [
+   {
+    "t": "Armar un carrito, confirmar el pedido y pagarlo de forma simulada.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "3",
+  "r": [
+   {
+    "t": "Seguir la posición del repartidor mientras llega el pedido.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "3",
+  "r": [
+   {
+    "t": "Recibir recomendaciones de restaurantes y platillos.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Un simulador hace el papel de los repartidores: toma los pedidos, envía posiciones GPS y marca las entregas.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading2",
+  "n": null,
+  "r": [
+   {
+    "t": "Justificación de cada base de datos",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Cada base se eligió por la forma de sus datos y por la consulta que debe responder.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Una sola base podría guardar todo, pero obligaría a ceder en algún punto: esquema flexible, velocidad de acceso, volumen de escritura o recorridos de relaciones.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   1701,
+   1470,
+   2340,
+   3849
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Base de datos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Tipo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Qué guarda",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Por qué esta base",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "MongoDB",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Documental",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Usuarios, clientes, repartidores, restaurantes, menús, pedidos y pagos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Cada menú tiene una estructura distinta, y el pedido se lee y se actualiza completo, con su pago, en un solo documento",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Redis",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Clave-valor en memoria",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sesiones, carrito, caché de menús y eventos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Acceso muy rápido, expiración automática (TTL) y Streams para los eventos",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Cassandra",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Columnar distribuida",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Posiciones GPS e historial de estados",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Muchas escrituras ordenadas por tiempo, consultadas siempre por pedido",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Neo4j",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Grafos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Relaciones entre clientes, pedidos, platillos y restaurantes",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Recomendar es recorrer relaciones; en SQL requeriría varios JOIN encadenados",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "Heading2",
+  "n": null,
+  "r": [
+   {
+    "t": "Arquitectura",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "El sistema se divide en tres aplicaciones. Cada aplicación y cada base de datos corre en su propio contenedor Docker, como se muestra en la Figura 1.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "4",
+  "r": [
+   {
+    "t": "app-principal:",
+    "c": true,
+    "b": true
+   },
+   {
+    "t": " contiene la interfaz web, los usuarios, los pagos, los menús y los pedidos. Usa MongoDB y Redis.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "4",
+  "r": [
+   {
+    "t": "ms-tracking",
+    "c": true,
+    "b": true
+   },
+   {
+    "t": ":",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " simula a los repartidores y guarda el seguimiento de cada pedido en Cassandra.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "4",
+  "r": [
+   {
+    "t": "ms-recomendaciones",
+    "c": true,
+    "b": true
+   },
+   {
+    "t": ":",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " registra las compras en Neo4j y calcula las sugerencias.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Usuarios, pagos y pedidos están juntos porque participan en la misma compra. El seguimiento y las recomendaciones están separados porque pueden fallar sin detener la venta.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Las aplicaciones se comunican de dos formas:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "5",
+  "r": [
+   {
+    "t": "REST:",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "app-principal",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " consulta la posición del pedido y las sugerencias cuando el usuario las necesita en pantalla.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "5",
+  "r": [
+   {
+    "t": "Eventos:",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " las aplicaciones se avisan por Redis Streams lo que ya ocurrió, por ejemplo, un pedido aceptado o entregado.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "El código es un proyecto Gradle con cuatro módulos: las tres aplicaciones Spring Boot y la librería ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "comun-eventos",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ", que comparten el formato de los eventos. Un solo archivo ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "docker-compose.yml",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " levanta todo el sistema.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "img"
+ },
+ {
+  "k": "Caption",
+  "n": null,
+  "r": [
+   {
+    "t": "Figura 1. Arquitectura: tres aplicaciones y cuatro bases de datos",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading2",
+  "n": null,
+  "r": [
+   {
+    "t": "Flujo principal de un pedido",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Un solo pedido recorre las cuatro bases de datos:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "6",
+  "r": [
+   {
+    "t": "El cliente inicia sesión. La aplicación valida sus datos en ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "MongoDB",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " y guarda la sesión en ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "Redis",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "6",
+  "r": [
+   {
+    "t": "Consulta un menú. La aplicación lo busca en la caché de Redis y, si no está, lo lee de ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "MongoDB",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "6",
+  "r": [
+   {
+    "t": "Arma su carrito, que se guarda en Redis y expira si se abandona.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "6",
+  "r": [
+   {
+    "t": "Confirma el pedido, que se guarda en MongoDB con estado ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "creado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "6",
+  "r": [
+   {
+    "t": "Se realiza el cobro simulado, que se guarda dentro del mismo pedido. Si se rechaza, el pedido pasa a ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "cancelado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " y el flujo termina.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "6",
+  "r": [
+   {
+    "t": "Con el cobro aprobado, se asigna un repartidor, el pedido pasa a ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "aceptado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " y se publica el evento ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "pedido.aceptado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "6",
+  "r": [
+   {
+    "t": "ms-recomendaciones",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " recibe el evento y agrega la compra al grafo de ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "Neo4j",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "6",
+  "r": [
+   {
+    "t": "ms-tracking",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " recibe el mismo evento, simula el recorrido y guarda cada posición GPS en ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "Cassandra",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "6",
+  "r": [
+   {
+    "t": "Al terminar el recorrido, ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "ms-tracking",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " publica ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "pedido.entregado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " y ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "app-principal",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " actualiza el estado en MongoDB.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading2",
+  "n": null,
+  "r": [
+   {
+    "t": "Estructura de los contenedores",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Todo el sistema se define en un solo archivo ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "docker-compose.yml",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ". Son siete contenedores permanentes: tres aplicaciones y cuatro bases de datos. Otros dos crean los esquemas de Cassandra y Neo4j y terminan.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "img",
+  "f": "contenedores.png",
+  "an": 555
+ },
+ {
+  "k": "Caption",
+  "n": null,
+  "r": [
+   {
+    "t": "Figura 2. Contenedores, puertos, límites de memoria y volúmenes",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Las cuatro bases y las tres aplicaciones ya funcionan y se probaron juntas (secciones 9 y 10).",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Contenedores de bases de datos",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2300,
+   3560,
+   3500
+  ],
+  "wx": [
+   2300,
+   3560,
+   3500
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Contenedor",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Imagen",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Versión probada",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "c-rmx-mongo",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "mongodb-community-server:8.0-ubi8",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "MongoDB 8.0.40",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "c-rmx-redis",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "redis:8",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Redis 8.12.2",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "c-rmx-cassandra",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "cassandra:5.0",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Cassandra 5.0.9",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "c-rmx-neo4j",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "neo4j:2026-community",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Neo4j 2026.11.0",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Contenedores de aplicaciones",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   3100,
+   2060,
+   4200
+  ],
+  "wx": [
+   3100,
+   2060,
+   4200
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Contenedor",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Bases que usa",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Función",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "c-rmx-app-principal",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "MongoDB y Redis",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Interfaz web, usuarios, menús, pedidos y pagos",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "c-rmx-ms-tracking",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Cassandra y Redis",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Simulador de reparto y seguimiento",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "c-rmx-ms-recomendaciones",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Neo4j y Redis",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Registro de compras y sugerencias",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Las tres usan Java 17 (imagen ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "eclipse-temurin:17-jre",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ") y un límite de 512 MB cada una. En las pruebas ocuparon entre 250 y 320 MB.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Red, arranque y datos",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "101",
+  "r": [
+   {
+    "t": "Red.",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " Todos los contenedores comparten ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "rapidmex-net",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " y se encuentran por el nombre del servicio, por ejemplo ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "mongo:27017",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "101",
+  "r": [
+   {
+    "t": "Puertos.",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " Solo se publican en ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "127.0.0.1",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ", así que las bases no quedan expuestas a otros equipos.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "101",
+  "r": [
+   {
+    "t": "Arranque.",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " Cada base tiene un ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "healthcheck",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ". Los contenedores que dependen de ella esperan hasta que responda.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "101",
+  "r": [
+   {
+    "t": "Persistencia.",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " Cada base guarda sus datos en un volumen propio, que se conserva al detener o recrear el contenedor.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "101",
+  "r": [
+   {
+    "t": "Contraseñas.",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " Se leen de un archivo ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": ".env",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " que no forma parte de la entrega. Cassandra no pide contraseña y solo es accesible desde este equipo.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Organización de los archivos",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Code",
+  "n": null,
+  "r": [
+   {
+    "t": "BDNProyFInal/\n  docker-compose.yml         los contenedores, la red y los volúmenes\n  .env.example               nombres de las contraseñas requeridas\n  build.gradle, gradlew      proyecto Gradle de cuatro módulos\n  construye-apps.sh          compila las aplicaciones y crea sus imágenes\n  ejecuta-local.sh           corre una aplicación fuera de Docker\n  infra/\n    mongo/                   01-esquema.js, 02-datos.js y datos de prueba\n    redis/                   redis.conf\n    cassandra/               01-tracking.cql\n    neo4j/                   01-restricciones.cypher, 02-datos.cypher\n    genera-datos.py          adapta los datos de la Práctica 09\n    prueba-esquemas.sh       prueba un pedido en las cuatro bases\n  comun-eventos/             librería compartida de eventos\n  app-principal/             aplicación web y su Dockerfile\n  ms-tracking/               simulador de reparto y su Dockerfile\n  ms-recomendaciones/        recomendaciones y su Dockerfile\n  pruebas/                   prueba de punta a punta y demostración de falla\n  capturas/                  pantallas de la aplicación",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading2",
+  "n": null,
+  "r": [
+   {
+    "t": "Esquemas de las bases de datos",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Los identificadores se comparten entre las bases y permiten relacionar sus datos:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2300,
+   1560,
+   1560,
+   1560,
+   2380
+  ],
+  "wx": [
+   2300,
+   1560,
+   1560,
+   1560,
+   2380
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Identificador",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "MongoDB",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Cassandra",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Neo4j",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Ejemplo",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "pedido_id",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sí",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sí",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sí",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "PED-0001",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "cliente_id",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sí",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "No",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sí",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "CLI-0001",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "restaurante_id",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sí",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "No",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sí",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "REST-0001",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "platillo_id",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sí",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "No",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sí",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "PLA-0001-03",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "repartidor_id",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sí",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sí",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "No",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "REP-0001",
+      "c": true,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Redis usa ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "cliente_id",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " y ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "restaurante_id",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " en sus llaves, y ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "pedido_id",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " en los eventos.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "MongoDB: base rapidmex",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Tiene cinco colecciones. Todas usan un validador ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "$jsonSchema",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " estricto, que rechaza los documentos incorrectos. Los de ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "restaurantes",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " y ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "pedidos",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " parten de la Práctica 09. En todas, salvo ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "usuarios",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ", ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "_id",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " es el identificador de la tabla anterior.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Colección usuarios:",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " cuentas para iniciar sesión.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2700,
+   2160,
+   4500
+  ],
+  "wx": [
+   2700,
+   2160,
+   4500
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Campo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Tipo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Regla",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "_id",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "string",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Obligatorio; ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "USR-",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " seguido del ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "perfil_id",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "correo",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "string",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Obligatorio, único y con formato de correo",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "hash_contrasena",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "string",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Obligatorio; nunca se guarda la contraseña",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "rol",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "string",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "cliente",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " o ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "repartidor",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "perfil_id",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "string",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Obligatorio y único; ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " del cliente o repartidor",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "activo",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "bool",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Obligatorio",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Colección clientes:",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " datos personales y direcciones.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2700,
+   2160,
+   4500
+  ],
+  "wx": [
+   2700,
+   2160,
+   4500
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Campo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Tipo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Regla",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "nombre",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "string",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Obligatorios",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "telefono",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "string",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Opcional",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "direcciones",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "array de objetos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Cada una con ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "etiqueta",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "direccion",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "latitud",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " y ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "longitud",
+      "c": true,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Colección repartidores:",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " vehículo y disponibilidad.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2700,
+   2160,
+   4500
+  ],
+  "wx": [
+   2700,
+   2160,
+   4500
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Campo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Tipo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Regla",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "nombre",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "string",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Obligatorios",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "vehiculo",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "objeto",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "tipo",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " obligatorio y ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "placa",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " opcional",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "disponible",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "bool",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Obligatorio; indica si puede tomar un pedido",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Colección restaurantes:",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " cada restaurante contiene su menú.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2700,
+   2160,
+   4500
+  ],
+  "wx": [
+   2700,
+   2160,
+   4500
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Campo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Tipo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Regla",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "nombre",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "string",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Obligatorios",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "categoria",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "objeto",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "clave",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " y ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "nombre",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " obligatorios",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "calificacion",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "número",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "De 0 a 5",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "activo",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "bool",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Obligatorio",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "menu",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "array de objetos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Al menos un platillo, con ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "platillo_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "nombre",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "precio",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " y ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "disponible",
+      "c": true,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Colección pedidos:",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " copia los nombres y precios para conservar los del momento de la compra.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2700,
+   2160,
+   4500
+  ],
+  "wx": [
+   2700,
+   2160,
+   4500
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Campo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Tipo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Regla",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "_id",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "string",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Obligatorio",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "estado",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "string",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "creado",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "aceptado",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "en_preparacion",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "en_camino",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "entregado",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "cancelado",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " o ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "fallido",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "fecha_creacion",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "date",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Obligatorio",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "cliente",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "objeto",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "cliente_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " y ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "nombre",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "restaurante",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "objeto",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "restaurante_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " y ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "nombre",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "repartidor_id",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "string o null",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Null hasta que se asigna",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "productos",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "array de objetos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Al menos uno, con ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "platillo_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "nombre",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "cantidad",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " (mínimo 1) y ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "precio_unitario",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "totales",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "objeto",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "subtotal",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "costo_envio",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " y ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "total",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", sin negativos",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "pago",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "objeto",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "monto",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "estado",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " (",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "aprobado",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " o ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "rechazado",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ") y ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "fecha",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": "; se agrega al cobrar",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "evento",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "objeto",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "evento_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "tipo",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "fecha",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " y ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "publicado",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": "; se agrega al aceptar",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "direccion_entrega",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "objeto",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Copia de la dirección elegida; ms-tracking la usa como destino",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "fecha_entrega",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "date",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Se agrega al recibir ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "pedido.entregado",
+      "c": true,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Los dos últimos campos se agregaron al programar ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "app-principal",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ". El validador no los exige, porque admite campos adicionales.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Ejemplo de un pedido ya cobrado, cuyo evento aún no se publica:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Code",
+  "n": null,
+  "r": [
+   {
+    "t": "{\n  \"_id\": \"PED-2026-00001\",\n  \"estado\": \"aceptado\",\n  \"fecha_creacion\": { \"$date\": \"2026-12-23T01:45:22Z\" },\n  \"cliente\": { \"cliente_id\": \"CLI-0001\", \"nombre\": \"Ana García López\" },\n  \"restaurante\": { \"restaurante_id\": \"REST-0001\", \"nombre\": \"Tacos El Güero\" },\n  \"repartidor_id\": \"REP-0001\",\n  \"productos\": [{ \"platillo_id\": \"PLA-0001-03\",\n                  \"nombre\": \"Taco de pastor\", \"cantidad\": 3, \"precio_unitario\": 22 }],\n  \"totales\": { \"subtotal\": 66, \"costo_envio\": 30, \"descuento\": 0, \"total\": 96 },\n  \"direccion_entrega\": { \"etiqueta\": \"casa\",\n                         \"direccion\": \"Calle 72 #94, Portales, CDMX\",\n                         \"latitud\": 19.4447, \"longitud\": -99.1471 },\n  \"pago\": { \"monto\": 96, \"estado\": \"aprobado\",\n            \"fecha\": { \"$date\": \"2026-12-23T01:45:22Z\" } },\n  \"evento\": { \"evento_id\": \"EVT-a091295f-...\", \"tipo\": \"pedido.aceptado\",\n              \"fecha\": { \"$date\": \"2026-12-23T01:45:22Z\" }, \"publicado\": false }\n}",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Índices",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": ", además del de ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "_id",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ":",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2000,
+   3860,
+   3500
+  ],
+  "wx": [
+   2000,
+   3860,
+   3500
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Colección",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Índice",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Uso",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "usuarios",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "correo",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " (único)",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Iniciar sesión",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "usuarios",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "perfil_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " (único)",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Una sola cuenta por perfil",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "repartidores",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "disponible",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Asignar un repartidor",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "restaurantes",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "activo",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "categoria.clave",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Buscar restaurantes",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "pedidos",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "cliente.cliente_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "fecha_creacion",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " desc.",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Historial del cliente",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "pedidos",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "estado",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "fecha_creacion",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Reintentar cobros pendientes",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "pedidos",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "evento.fecha",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " (parcial)",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Publicar los eventos pendientes",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Redis: datos temporales y eventos",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2500,
+   1900,
+   2760,
+   2200
+  ],
+  "wx": [
+   2500,
+   1900,
+   2760,
+   2200
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Llave",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Estructura",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Contenido",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Vigencia",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "rapidmex:sessions:{id}",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Hash",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Datos de la sesión (Spring Session)",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "30 minutos",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "carrito:{cliente_id}",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Hash",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "platillo_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " y cantidad",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "24 horas",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "menu:{restaurante_id}",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "String (JSON)",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Copia del menú",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "10 minutos",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "eventos:pedidos",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Stream",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Eventos entre aplicaciones",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sin vencimiento",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Cada evento del stream tiene estos campos:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2300,
+   7060
+  ],
+  "wx": [
+   2300,
+   7060
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Campo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Contenido",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "evento_id",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Identificador único del evento",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "tipo",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "pedido.aceptado",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " o ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "pedido.entregado",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "pedido_id",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Pedido al que pertenece",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "fecha",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Momento en que ocurrió",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "datos",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "JSON con lo que necesita quien lo recibe: cliente, restaurante, repartidor y productos",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Hay un grupo de consumidores por aplicación: ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "app-principal",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ", ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "ms-tracking",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " y ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "ms-recomendaciones",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ". Cada grupo empieza en el id 0, así que un grupo nuevo también recibe los eventos anteriores. Si falta memoria, Redis solo elimina llaves con vencimiento (",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "volatile-lru",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": "), por lo que el stream se conserva.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Cassandra: keyspace tracking",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Hay una tabla por consulta, con los datos más recientes primero. ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "posiciones_por_pedido",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " responde dónde está un pedido y ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "estados_por_pedido",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ", por qué estados pasó.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Code",
+  "n": null,
+  "r": [
+   {
+    "t": "CREATE KEYSPACE IF NOT EXISTS tracking\n  WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};\n\nCREATE TABLE IF NOT EXISTS tracking.posiciones_por_pedido (\n  pedido_id     text,\n  instante      timestamp,\n  repartidor_id text,\n  latitud       double,\n  longitud      double,\n  PRIMARY KEY ((pedido_id), instante)\n) WITH CLUSTERING ORDER BY (instante DESC)\n  AND default_time_to_live = 2592000;\n\nCREATE TABLE IF NOT EXISTS tracking.estados_por_pedido (\n  pedido_id     text,\n  instante      timestamp,\n  estado        text,\n  repartidor_id text,\n  PRIMARY KEY ((pedido_id), instante, estado)\n) WITH CLUSTERING ORDER BY (instante DESC, estado ASC);",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "La partición es ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "pedido_id",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ", así que cada consulta lee una sola partición. Las posiciones se borran solas a los 30 días. El factor de replicación es 1 porque se usa un solo nodo.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Neo4j: grafo de compras",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "img",
+  "f": "grafo.png",
+  "an": 500
+ },
+ {
+  "k": "Caption",
+  "n": null,
+  "r": [
+   {
+    "t": "Figura 3. Nodos y relaciones del grafo",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2300,
+   7060
+  ],
+  "wx": [
+   2300,
+   7060
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Nodo o relación",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Propiedades",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Cliente",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "cliente_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " (único), ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "nombre",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Pedido",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "pedido_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " (único), ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "fecha",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Platillo",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "platillo_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " (único), ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "nombre",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Restaurante",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "restaurante_id",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " (único), ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "nombre",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "INCLUYE",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "cantidad",
+      "c": true,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "REALIZO",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": ", ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "OFRECE",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sin propiedades",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Cada identificador tiene una restricción de unicidad, que también crea su índice:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Code",
+  "n": null,
+  "r": [
+   {
+    "t": "CREATE CONSTRAINT cliente_id IF NOT EXISTS\n  FOR (c:Cliente) REQUIRE c.cliente_id IS UNIQUE;\nCREATE CONSTRAINT pedido_id IF NOT EXISTS\n  FOR (p:Pedido) REQUIRE p.pedido_id IS UNIQUE;\nCREATE CONSTRAINT platillo_id IF NOT EXISTS\n  FOR (p:Platillo) REQUIRE p.platillo_id IS UNIQUE;\nCREATE CONSTRAINT restaurante_id IF NOT EXISTS\n  FOR (r:Restaurante) REQUIRE r.restaurante_id IS UNIQUE;",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "La recomendación busca clientes que pidieron los mismos platillos y sugiere otros que el cliente aún no ha pedido:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Code",
+  "n": null,
+  "r": [
+   {
+    "t": "MATCH (yo:Cliente {cliente_id: $cliente_id})-[:REALIZO]->(:Pedido)\n      -[:INCLUYE]->(:Platillo)<-[:INCLUYE]-(:Pedido)<-[:REALIZO]-(otro:Cliente)\nWHERE otro <> yo\nWITH DISTINCT yo, otro\nMATCH (otro)-[:REALIZO]->(:Pedido)-[:INCLUYE]->(s:Platillo)<-[:OFRECE]-(r:Restaurante)\nWHERE NOT EXISTS { (yo)-[:REALIZO]->(:Pedido)-[:INCLUYE]->(s) }\nRETURN s.nombre, r.nombre, count(DISTINCT otro) AS clientes\nORDER BY clientes DESC, s.nombre LIMIT 5",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading2",
+  "n": null,
+  "r": [
+   {
+    "t": "Consistencia y tolerancia a fallas",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "No se usan transacciones distribuidas. Cada base mantiene correctos sus propios datos, y las demás se actualizan unos momentos después. A esto se le llama consistencia eventual.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "9",
+  "r": [
+   {
+    "t": "Cobro y pedido juntos.",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " El pago, el nuevo estado y el evento se guardan en una sola actualización del pedido, que en MongoDB es atómica. Si la aplicación se detiene antes, el pedido se queda en ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "creado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " y una tarea periódica vuelve a intentar el cobro.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "9",
+  "r": [
+   {
+    "t": "Eventos sin pérdida.",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " El evento queda dentro del pedido en MongoDB y después se publica en Redis. Si la publicación falla, se vuelve a intentar.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "9",
+  "r": [
+   {
+    "t": "Reintentos.",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " Cada aplicación confirma un evento con ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "XACK",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " solo después de procesarlo. Si falla antes, lo procesa de nuevo.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "9",
+  "r": [
+   {
+    "t": "Sin duplicados.",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " Solo se cobra un pedido que sigue en ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "creado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ", y Neo4j usa ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "MERGE",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ", así que repetir una operación no duplica cobros ni compras.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "9",
+  "r": [
+   {
+    "t": "Redis persistente.",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " Se activa AOF para conservar los eventos después de un reinicio.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Para aceptar pedidos son indispensables ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "app-principal",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ", MongoDB y Redis. Si fallan ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "ms-tracking",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " o ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "ms-recomendaciones",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ", la venta continúa.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Demostración de falla",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "10",
+  "r": [
+   {
+    "t": "Se apaga el contenedor ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "ms-recomendaciones",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "10",
+  "r": [
+   {
+    "t": "Se hace un pedido, que debe completarse con normalidad.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "10",
+  "r": [
+   {
+    "t": "Se comprueba que su evento sigue en Redis Streams sin ser procesado por esa aplicación.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "10",
+  "r": [
+   {
+    "t": "Se enciende el contenedor, que debe procesar el evento y mostrar la compra en Neo4j.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading2",
+  "n": null,
+  "r": [
+   {
+    "t": "Implementación",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Las tres aplicaciones están terminadas y corren en Docker junto con las bases. Usan Spring Boot 3.5 y Java 17. La librería ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "comun-eventos",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " define el formato de los eventos y la forma de leer el stream, para que las tres lo hagan igual.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "app-principal",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Es la única aplicación con interfaz web, hecha con Thymeleaf. Sus páginas son:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "201",
+  "r": [
+   {
+    "t": "Inicio:",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " búsqueda de restaurantes por nombre y categoría, y las sugerencias de ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "ms-recomendaciones",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "201",
+  "r": [
+   {
+    "t": "Menú:",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " platillos agrupados por sección, leídos de la caché de Redis.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "201",
+  "r": [
+   {
+    "t": "Carrito:",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " cantidades, dirección de entrega y pago simulado.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "201",
+  "r": [
+   {
+    "t": "Mis pedidos:",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " historial y detalle de cada pedido, con un mapa del recorrido que se actualiza cada 4 segundos.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "201",
+  "r": [
+   {
+    "t": "Registro y perfil:",
+    "c": false,
+    "b": true
+   },
+   {
+    "t": " datos del cliente y sus direcciones.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Reglas que se fijaron al programarla:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "202",
+  "r": [
+   {
+    "t": "El envío cuesta $30. Al confirmar, los precios se leen de MongoDB y no de la caché, para cobrar el precio vigente.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "202",
+  "r": [
+   {
+    "t": "Un carrito solo tiene platillos de un restaurante, que se obtiene del ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "platillo_id",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "202",
+  "r": [
+   {
+    "t": "El cobro es simulado: se rechaza toda tarjeta que termine en 0000.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "202",
+  "r": [
+   {
+    "t": "El repartidor se aparta con ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "findAndModify",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ", que es atómico, y se libera al recibir ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "pedido.entregado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "202",
+  "r": [
+   {
+    "t": "Si Redis no responde al leer un menú, se lee de MongoDB.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "202",
+  "r": [
+   {
+    "t": "Si ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "ms-tracking",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " o ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "ms-recomendaciones",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " no responden en 2 segundos, la página lo indica y la venta continúa.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "bullet",
+  "n": "202",
+  "r": [
+   {
+    "t": "Al arrancar crea las cuentas de los 10 clientes de prueba, con una contraseña tomada de ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": ".env",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "ms-tracking",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Por cada ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "pedido.aceptado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " simula un recorrido de unos 45 segundos:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "203",
+  "r": [
+   {
+    "t": "Guarda el estado ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "aceptado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": "; 5 segundos después, ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "en_preparacion",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ", y otros 5 después, ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "en_camino",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "203",
+  "r": [
+   {
+    "t": "Guarda 16 posiciones, una cada 2 segundos, en línea recta hasta la dirección de entrega. Como los restaurantes no tienen coordenadas, el origen se calcula a unos 2 km del destino.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "decimal",
+  "n": "203",
+  "r": [
+   {
+    "t": "Guarda ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "entregado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " y publica ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "pedido.entregado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ".",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "El evento de entrada se confirma con ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "XACK",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " hasta que termina el recorrido. Si la aplicación se detiene a la mitad, el evento sigue pendiente y, al volver, el recorrido continúa sin repetir los estados que ya están en Cassandra.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "ms-recomendaciones",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Al recibir ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "pedido.aceptado",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " guarda la compra con ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "MERGE",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " en una sola transacción de Neo4j. Para sugerir usa la consulta mostrada en el esquema de Neo4j. Si el cliente aún no tiene compras, sugiere los platillos que más clientes han pedido.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Comunicación por REST",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "app-principal",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " hace estas consultas cuando el cliente abre una página. Las respuestas son JSON con nombres en snake_case, como en las bases.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2150,
+   4650,
+   2560
+  ],
+  "wx": [
+   2150,
+   4650,
+   2560
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Aplicación",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Petición",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Respuesta",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "ms-tracking",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "GET /api/pedidos/{id}/posicion",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Última posición; 404 si aún no hay",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "ms-tracking",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "GET /api/pedidos/{id}/estados",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Estados en orden cronológico",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "ms-tracking",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "GET /api/pedidos/{id}/recorrido",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Posiciones para dibujar el mapa",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "ms-recomendaciones",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "GET /api/clientes/{id}/sugerencias",
+      "c": true,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Hasta 5 platillos con su restaurante",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "img",
+  "f": "captura-seguimiento.png",
+  "an": 540
+ },
+ {
+  "k": "Caption",
+  "n": null,
+  "r": [
+   {
+    "t": "Figura 4. Seguimiento de un pedido en camino: datos de MongoDB y de Cassandra en la misma página",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Cómo ejecutarlo",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Code",
+  "n": null,
+  "r": [
+   {
+    "t": "cp .env.example .env          # escribir las contraseñas\n./construye-apps.sh           # compila las aplicaciones y crea sus imágenes\ndocker compose up -d          # levanta las bases y las aplicaciones\n                              # la aplicación queda en http://localhost:8080\npruebas/prueba-completa.sh    # pedido de punta a punta\npruebas/demo-falla.sh         # demostración de falla",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading2",
+  "n": null,
+  "r": [
+   {
+    "t": "Pruebas",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Esquemas",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "El 21 de diciembre se levantaron las cuatro bases con datos de prueba: 10 clientes, 10 repartidores, 10 restaurantes con 45 platillos y 40 pedidos entregados. El script ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "prueba-esquemas.sh",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " simuló los pasos de un pedido directamente en las bases, sin las aplicaciones. Las 14 comprobaciones pasaron; estas son las principales:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   1500,
+   4660,
+   3200
+  ],
+  "wx": [
+   1500,
+   4660,
+   3200
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Base",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Prueba",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Resultado",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "MongoDB",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Insertar un pedido con estado inválido y sin productos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Rechazado (error 121)",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "MongoDB",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Registrar dos veces el mismo correo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Rechazado (error 11000)",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "MongoDB",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Cobrar dos veces el mismo pedido",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Solo se aplica el primer cobro",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Redis",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Confirmar un evento en un grupo de consumidores",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "El otro grupo aún lo recibe",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Cassandra",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Consultar la última posición de un pedido",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Devuelve la más reciente",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Neo4j",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Registrar dos veces la misma compra",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "No se duplica",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Neo4j",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Pedir sugerencias para un cliente",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Devuelve cinco platillos",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Pruebas automáticas",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Se ejecutan con ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "./gradlew test",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": ". Las de integración usan las bases reales y borran lo que crean. El 22 de diciembre pasaron las 14:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2350,
+   5410,
+   1600
+  ],
+  "wx": [
+   2350,
+   5410,
+   1600
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Módulo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Qué se prueba",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Resultado",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "comun-eventos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Un evento conserva sus campos al pasar por el stream",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "1 de 1",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "app-principal",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Pedido aceptado y entregado, cobro repetido, pago rechazado, un restaurante por carrito, validador de MongoDB y páginas protegidas",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "7 de 7",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "ms-tracking",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Ruta, recorrido completo en Cassandra, publicación de la entrega y reanudación sin duplicar estados",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "4 de 4",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "ms-recomendaciones",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Compra repetida sin duplicados y sugerencias por similitud y por popularidad",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "2 de 2",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Prueba de punta a punta",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "pruebas/prueba-completa.sh",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " compra desde la interfaz web, como lo haría un cliente, y revisa cada base. El 22 de diciembre pasaron sus 32 comprobaciones; estas son las principales:",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   2350,
+   5410,
+   1600
+  ],
+  "wx": [
+   2350,
+   5410,
+   1600
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Paso",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Comprobación",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Resultado",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Inicio de sesión",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Sesión en Redis que vence a los 30 minutos y contraseña guardada con BCrypt",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Correcto",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Menú",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Copia en Redis que vence a los 10 minutos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Correcto",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Pago",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Pedido aceptado, pago embebido, evento publicado y carrito borrado",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Correcto",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Recomendación",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Compra en Neo4j y sugerencias en la página de inicio",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Correcto",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Seguimiento",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "4 estados y 16 posiciones en Cassandra, con TTL de 30 días",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Correcto",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Entrega",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Pedido entregado en MongoDB y repartidor libre otra vez",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Correcto",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Eventos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Ningún evento pendiente en los tres grupos de consumidores",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Correcto",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "Heading3",
+  "n": null,
+  "r": [
+   {
+    "t": "Resultado de la demostración de falla",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "pruebas/demo-falla.sh",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " sigue los pasos de la sección 8.1. Con ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "ms-recomendaciones",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " apagada, el pedido se aceptó y se entregó; su evento quedó sin leer en ese grupo (lag 1) y la compra no estaba en Neo4j. Al encender el contenedor, la compra apareció en Neo4j en unos segundos.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "El script también detiene ",
+    "c": false,
+    "b": false
+   },
+   {
+    "t": "ms-tracking",
+    "c": true,
+    "b": false
+   },
+   {
+    "t": " a mitad de un recorrido. El evento quedó pendiente y la página avisó que no había seguimiento. Al volver, la aplicación retomó el pedido, lo entregó y cada estado quedó guardado una sola vez. Las 15 comprobaciones pasaron.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading2",
+  "n": null,
+  "r": [
+   {
+    "t": "Calendario",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "La entrega final es el lunes 4 de enero de 2027.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   1781,
+   4220,
+   3359
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Fechas",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Trabajo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Resultado",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "21 dic",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Infraestructura, esquemas y datos de prueba",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Las cuatro bases en Docker Compose (hecho)",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "22 dic",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Primera revisión",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Documento técnico (hecho)",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "23 al 28 dic",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "app-principal: usuarios, menús, pedidos y pagos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Pedido creado y pagado (hecho el 22 dic)",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "29 al 31 dic",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "ms-tracking, ms-recomendaciones y eventos",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Pedido entregado y registrado en el grafo (hecho el 22 dic)",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "1 y 2 ene",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Interfaz web, reintentos y fallas",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Flujo completo desde el navegador (hecho el 22 dic)",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "3 ene",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Pruebas finales, documentación y ensayo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Versión final",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "4 ene",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Entrega final",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Proyecto completo",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "n": null,
+  "r": [
+   {
+    "t": "Las aplicaciones se terminaron antes de lo planeado. Los días restantes se usarán para atender los comentarios de la revisión, mejorar la interfaz y ensayar la presentación.",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "Heading2",
+  "n": null,
+  "r": [
+   {
+    "t": "Riesgos",
+    "c": false,
+    "b": false
+   }
+  ]
+ },
+ {
+  "k": "tbl",
+  "w": [
+   4440,
+   4920
+  ],
+  "rows": [
+   [
+    [
+     {
+      "t": "Riesgo",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Medida",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Cuatro bases en un solo equipo consumen mucha memoria",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Usar un solo nodo por base y fijar un límite de memoria por contenedor",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Poco tiempo para terminar todas las funciones",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Terminar primero el flujo del pedido y mantener sencilla la interfaz",
+      "c": false,
+      "b": false
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "Cassandra tarda en arrancar",
+      "c": false,
+      "b": false
+     }
+    ],
+    [
+     {
+      "t": "Usar ",
+      "c": false,
+      "b": false
+     },
+     {
+      "t": "healthcheck",
+      "c": true,
+      "b": false
+     },
+     {
+      "t": " para que las aplicaciones esperen a sus bases",
+      "c": false,
+      "b": false
+     }
+    ]
+   ]
+  ]
+ }
+]

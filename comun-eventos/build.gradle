@@ -1,0 +1,10 @@
+// Librería común: formato de los eventos y acceso al Stream eventos:pedidos de Redis
+plugins { id 'java-library' }
+
+dependencies {
+    api 'org.springframework.data:spring-data-redis'
+    api 'com.fasterxml.jackson.core:jackson-databind'
+    api 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+    implementation 'org.slf4j:slf4j-api'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}

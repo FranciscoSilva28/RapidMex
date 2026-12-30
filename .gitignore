@@ -1,0 +1,12 @@
+# Contraseñas: cada computadora crea su .env a partir de .env.example
+.env
+# Archivos generados
+.gradle/
+build/
+bin/
+node_modules/
+# Editores
+.vscode/
+.idea/
+# Versiones anteriores del documento
+respaldo-*/
